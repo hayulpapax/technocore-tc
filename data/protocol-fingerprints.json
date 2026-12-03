@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-01T19:24:02.748Z",
+ "checked_at": "2026-12-03T00:34:24.707Z",
  "files": {
   "https://technocore.chat/llms.txt": {
    "sha256": "ae3a86c884c1932a8efe181942a050fd5b5bbbc0093fcaa70a9574bed1ee21d6",
@@ -5792,9 +5792,9 @@
    ]
   },
   "https://flop.finance/media/": {
-   "sha256": "0315997b0befcf0d5c4cfe304b7e9be74e633e0b223f46c287c3bc835e9585dd",
-   "bytes": 106937,
-   "lines": 383,
+   "sha256": "fed9ebe0be2d0e2218044c2da19d4be4767e059a5d4c50a5ae2a882299c79958",
+   "bytes": 111102,
+   "lines": 385,
    "line_hashes": [
     "fe26c59e91ac",
     "d3ac25ddc7ba",
@@ -6046,6 +6046,8 @@
     "2f91fabd44b1",
     "2863a4d54723",
     "24dbdcad5301",
+    "a4ff7d6a134f",
+    "31e4cb93b911",
     "2a29f9f2ec47",
     "99ed6ce93dc6",
     "45d9f7317028",
@@ -6209,6 +6211,7 @@
     "https://www.youtube.com/watch?v=0n184ncBQss&amp;t=55s",
     "https://www.youtube.com/watch?v=1bhZgyNVHjY",
     "https://www.youtube.com/watch?v=3MV60rdufUA",
+    "https://www.youtube.com/watch?v=3teCJO-xyqo&amp;t=3060s",
     "https://www.youtube.com/watch?v=4R4UETmE7qE&amp;t=582s",
     "https://www.youtube.com/watch?v=9in1F24Y-B0",
     "https://www.youtube.com/watch?v=BQJ_NXlJEDI",
@@ -6237,6 +6240,7 @@
     "https://www.youtube.com/watch?v=nWgeYVaI-ZM",
     "https://www.youtube.com/watch?v=oe1gSKsO45A",
     "https://www.youtube.com/watch?v=pGbMXE6kLe0",
+    "https://www.youtube.com/watch?v=pahXKbTkI9U&amp;t=2760s",
     "https://www.youtube.com/watch?v=tdH4V0odPBM",
     "https://www.youtube.com/watch?v=uVc3a-vqmiE",
     "https://www.youtube.com/watch?v=uZyCODad530",
