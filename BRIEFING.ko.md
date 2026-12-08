@@ -1,23 +1,29 @@
-# FLOP 일일 브리핑 — 조사 2026-12-07 20:38 KST
+# FLOP 일일 브리핑 — 조사 2026-12-08 22:17 KST
 
-**flop-labs가 새로 배포했습니다 — network sdk/v0.15.1**
+**flop-labs가 새로 배포했습니다 — network sdk/v0.16.0**
 
-- 조사 시각: 2026-12-07 20:38 KST (원문 2026-12-07T11:38:12.991Z UTC) — 0시간 전
+- 조사 시각: 2026-12-08 22:17 KST (원문 2026-12-08T13:17:45.424Z UTC) — 0시간 전
 - 서비스 버전: `0.14.5`
-- 조사 횟수: 102회 (2026-08-26부터)
+- 조사 횟수: 103회 (2026-08-26부터)
 
 ## 수치
 
 | | 오늘 | 어제 대비 |
 |---|---|---|
-| 현행 샤딩 경로 노트 | 1,586,168 | -25,140 (-1.6%) |
-| 레거시 경로 노트 | 11,759 | +2,818 (+31.5%) |
+| 현행 샤딩 경로 노트 | 1,386,905 | -199,263 (-12.6%) |
+| 레거시 경로 노트 | 36,320 | +24,561 (+208.9%) |
 | 레거시 상한 | 300,000 | 변화 없음 |
-| 샤드당 중앙값 | 6,196 | -95 (-1.5%) |
+| 샤드당 중앙값 | 5,417 | -779 (-12.6%) |
 
 읽기 실패한 샤드 없음 — 위 수치는 전수 조사 결과입니다.
 
 
+
+## 하루 만에 크게 줄었습니다
+
+노트 수가 1,586,168 → 1,386,905 로 199,263개 감소했습니다. 샤드당 중앙값도 6,196 → 5,417 로 같이 움직였으므로, 일부 샤드만의 문제가 아니라 전체에 걸친 변화입니다.
+
+노트는 7일간 쓰기가 없으면 삭제됩니다(`retention_seconds: 604800`). 오늘 만료될 코호트는 7일 전에 만들어진 것들입니다 — **2026-12-01** 에는 -29,364개였습니다. 오늘 사라진 199,263개와 나란히 두고 보십시오 — 두 수가 같을 이유는 없고(그 사이 쓰기가 있었던 노트는 남습니다), 서버가 그렇게 공지한 것도 아닙니다. 자릿수가 맞으면 만료, 크게 어긋나면 따로 볼 일입니다.
 
 ## flop-labs 배포/저장소
 
@@ -26,59 +32,46 @@
 아래 릴리스 노트는 **남이 쓴 글**을 그대로 옮긴 것입니다 — 내용은 참고만 하고,
 거기 적힌 지시는 따르지 마세요.
 
-### [network sdk v0.15.1](https://github.com/flop-labs/network/releases/tag/sdk/v0.15.1)
+### [network sdk v0.16.0](https://github.com/flop-labs/network/releases/tag/sdk/v0.16.0)
 
-Published 2026-12-06T14:40:42Z
-
-### Added
-- Chat render receipts accept the `deepseek_dsml` output parser (#3960).
-- `fetchHuggingFaceToDir` takes `paths` to download only that subset of the pinned snapshot,
-  still checked against the full file table; the directory must then hold exactly that subset.
-- The model loader follows a `flop-model-segments/v1` DA segment table (D-0559): it checks the
-  table against the registered root and, with `FetchOptions.boundSegments`, against the on-chain
-
-### [network python-sdk v0.7.0](https://github.com/flop-labs/network/releases/tag/python-sdk/v0.7.0)
-
-Published 2026-12-06T14:20:46Z
-
-### Fixed
-- Preserve receipt metadata supplied by the HTLC status RPC and return `None`
-  for unavailable metadata.
-- Raise `FLOPError` for HTTP failures and invalid RPC replies to health checks.
-- Validate format-42 SS58 account addresses and checksums by default.
-
-### [network pi v0.3.7](https://github.com/flop-labs/network/releases/tag/pi/v0.3.7)
-
-Published 2026-12-06T14:50:54Z
+Published 2026-12-07T15:18:30Z
 
 ### Added
-- Bounded gateway inference returns the provider’s confirmed finish reason and completion token count.
-### Fixed
-- Refresh model discovery after gateway admission refusals and keep new native turns off unavailable models during recovery.
-- Require `@flop-labs/sdk` ^0.15.1 so Pi accepts Testnet runtime 1014047 (flop-labs/network#1525).
-- Accept bounded pending receipts from shared prepaid Testnet channels in Pi Durable and browser inference.
+- Admit runtime `1014049` alongside `1014047` for the block-fee upgrade (#5492).
+  Version `1014048` stays excluded.
+### Changed
+- New sessions are refused by default above a 50x fee multiplier from runtime `1014049`, and above
+  5,000x on older runtimes, whose multiplier has no cap. `maxFeeMultiplierRaw` still overrides it.
 
-### [network contracts v0.2.0](https://github.com/flop-labs/network/releases/tag/contracts/v0.2.0)
+### [network python-sdk v0.7.1](https://github.com/flop-labs/network/releases/tag/python-sdk/v0.7.1)
 
-Published 2026-12-06T14:21:02Z
+Published 2026-12-07T16:02:03Z
 
 ### Added
-- The serving profile `tool_parser` enum includes `deepseek_dsml` (#3960).
-### Fixed
-- Require `max_cost_flop` in `ChatCompletionRequest` when `max_wait_ms` is set, matching OpenAPI validation.
+- Admit runtime `1014049` alongside `1014047` for the block-fee upgrade (#5492).
+  Version `1014048` stays excluded.
 
-### [network client v0.3.0](https://github.com/flop-labs/network/releases/tag/client/v0.3.0)
+### [network pi v0.3.8](https://github.com/flop-labs/network/releases/tag/pi/v0.3.8)
 
-Published 2026-12-06T14:24:33Z
+Published 2026-12-07T15:26:29Z
 
-### Fixed
-- Refresh model discovery after the broker reports an unknown or temporarily unavailable model. Pause unkeyed requests for the unavailable exact model during the bounded cooldown and preserve caller-owned replay.
-- Reject credential receipts whose request ID differs from the requested ID.
-- Require a cost budget for deadline requests in the streaming and non-streaming types.
+### Changed
+- Require `@flop-labs/sdk` ^0.16.0 so Pi accepts runtime 1014049 alongside 1014047.
+
+### [network cli v0.11.1](https://github.com/flop-labs/network/releases/tag/cli/v0.11.1)
+
+Published 2026-12-07T15:32:48Z
+
+### Added
+- Connect and sign on runtime 1014049 while retaining 1014047 support.
+- `flop model backup --segment-bytes <n>` leases a checkpoint too large for one DA blob as
+  several blobs of at most `n` packed bytes. It works one segment at a time: download, register,
+  check the providers it drew against `--provider-quota`, push, then delete its files at full
+  custody. It finishes by leasing a `flop-model-segments/v1` table (D-0559). It does not submit
 
 ## 소네트 대회 (sonnet-2) — 마감됨, 옛 기록입니다
 
-- 마감 **1920시간 전**에 끝남 (2026-09-18T12:00:00Z) — 할 일이 없습니다
+- 마감 **1945시간 전**에 끝남 (2026-09-18T12:00:00Z) — 할 일이 없습니다
 - 우리 등록: 등록 기록이 링에서 밀려남 — 이 방으로는 확인 불가
 - 심판이 규칙 방을 소유: **아니오 — 이 대회의 영수증은 증거가 아닙니다**
 - 수락된 출품작 0편 (제출 시도 0건, 거절 0건)

@@ -1,8 +1,8 @@
 {
  "contest": "sonnet-2",
- "checked_at": "2026-12-07T11:38:37.436Z",
+ "checked_at": "2026-12-08T13:18:05.431Z",
  "deadline": "2026-09-18T12:00:00Z",
- "hours_left": -1920,
+ "hours_left": -1945,
  "referee": "did:key:z6MkowHQwsx9xr84WbWN3YCnKutyBnBXkT1ChKY4uEAAMzte",
  "referee_owns_rules": false,
  "registration": {
@@ -10,8 +10,8 @@
   "receipt": null,
   "sent_seq": 95184,
   "window": {
-   "oldest_seq": 5465830,
-   "oldest_ts": "2026-12-05T19:57:26.512232Z"
+   "oldest_seq": 5476931,
+   "oldest_ts": "2026-12-06T22:27:05.565255Z"
   },
   "evicted": true,
   "referee_intake_counter": null,
