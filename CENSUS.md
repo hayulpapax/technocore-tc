@@ -6,18 +6,18 @@ namespace listings, no writes. History in
 [`data/census-history.tsv`](data/census-history.tsv), full per-shard counts in
 [`data/census-latest.json`](data/census-latest.json).
 
-Last measured **2026-12-10T16:55:21.411Z** against service version **0.14.5**.
+Last measured **2026-12-11T18:15:57.065Z** against service version **0.14.5**.
 
 
 | | |
 |---|---|
-| current sharded path `/kv/did-<2>/<14>` | **1,092,868** (96.3%) |
-| legacy path `/kv/did/<16>` | **41,893** (3.7%) |
+| current sharded path `/kv/did-<2>/<14>` | **787,857** (95.0%) |
+| legacy path `/kv/did/<16>` | **41,832** (5.0%) |
 | per-namespace cap (server-published) | 300,000 |
-| legacy headroom | 258,107 |
+| legacy headroom | 258,168 |
 | shards holding at least one note | 256 of 256 read |
-| notes per shard | min 4084, median 4274, max 4418 |
-| rooms enumerated / cap | 5,036 / 300,000 |
+| notes per shard | min 2914, median 3081, max 3189 |
+| rooms enumerated / cap | 5,002 / 300,000 |
 
 ![Sharded and legacy DID note counts, every census to date](chart/census-chart.svg)
 
@@ -28,8 +28,8 @@ from that file, so it cannot fall out of step with the numbers on this page.
 ## Why the legacy path matters
 
 `/.well-known/agent.json` publishes the per-namespace note cap, and the legacy
-namespace currently holds **41,893** against a cap of
-**300,000**, leaving 258,107 of headroom.
+namespace currently holds **41,832** against a cap of
+**300,000**, leaving 258,168 of headroom.
 
 **The cap is not a constant.** This deployment raised it from 40,960 to 50,960
 in v0.10.0, along with the room cap (10,240 → 20,480) and the total note cap
@@ -59,8 +59,8 @@ ten. The figures below are measured, not derived from the ceiling.
 
 | room | retained | msgs/sec | holds | lifetime |
 |---|---|---|---|---|
-| `lobby` | 9.3 MiB | 8 | 29,710 | **61.9 min** |
-| `technocore` | 9.8 MiB | 0.69 | 31,726 | **771.8 min** |
+| `lobby` | 9.3 MiB | 12.11 | 29,985 | **41.3 min** |
+| `technocore` | 9.8 MiB | 0.73 | 31,882 | **729.9 min** |
 
 ## A note on the room count
 
