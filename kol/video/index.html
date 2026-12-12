@@ -160,18 +160,70 @@ function wrap(ctx, text, maxW) {
 }
 
 /** 장 하나 → { shot: 완성 그림, base: 글 없는 바탕, sprites: 큰 글 줄 그림들 } */
-function renderPage(page, idx, count, bundle, W, H, palette) {
+// ---------- 배경 사진 (다올 카드뉴스와 같은 방식: Unsplash·Pexels·Pixabay 원래 주소, 출처 표기) ----------
+const PHOTO_HOST = /^https:\/\/(images\.unsplash\.com|images\.pexels\.com|cdn\.pixabay\.com)\//;
+const PROVIDER = { unsplash: 'Unsplash', pexels: 'Pexels', pixabay: 'Pixabay' };
+const photoCache = new Map();
+function loadPhoto(url) {
+  if (!PHOTO_HOST.test(url || '')) return Promise.reject(new Error('허용 안 된 사진 주소'));
+  let p = photoCache.get(url);
+  if (!p) {
+    p = new Promise((res, rej) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => res(im); im.onerror = () => rej(new Error('사진을 불러오지 못함')); im.src = url; });
+    photoCache.set(url, p); p.catch(() => photoCache.delete(url));
+  }
+  return p;
+}
+const creditOf = (ph) => ph ? `Photo: ${ph.author ? ph.author + ' / ' : ''}${PROVIDER[ph.provider] || 'Unsplash'}` : '';
+function creditsAll(photos) {
+  const by = new Map();
+  for (const ph of photos) { const k = PROVIDER[ph.provider] || 'Unsplash'; if (!by.has(k)) by.set(k, []); if (ph.author && !by.get(k).includes(ph.author)) by.get(k).push(ph.author); }
+  return [...by].map(([k, names]) => `Photo: ${names.length ? names.join(', ') + ' / ' : ''}${k}`).join(' · ');
+}
+/** 사진을 장 크기에 꽉 차게 (가운데 기준으로 잘라) 그림 */
+function drawCoverImg(c, im, W, H) {
+  const s = Math.max(W / im.naturalWidth, H / im.naturalHeight);
+  const w = im.naturalWidth * s, h = im.naturalHeight * s;
+  c.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+}
+const hexA = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
+/** 장마다 쓸 사진: { img, ph, full } — 표지·photo 지정 장은 또렷하게, 나머지 가운데 장은 흐리게 깔고, 마지막 장(출처)은 사진 없음 */
+function photoFor(page, idx, count, photos, imgs) {
+  const ok = (i) => Number.isInteger(i) && i >= 0 && i < photos.length && imgs[i];
+  if (ok(page.photo)) return { img: imgs[page.photo], ph: photos[page.photo], full: true };
+  if (idx === 0 && ok(0)) return { img: imgs[0], ph: photos[0], full: true };
+  if (idx === count - 1 || !photos.length) return null;
+  const n = photos.length, i = n > 1 ? 1 + ((idx - 1) % (n - 1)) : 0;
+  return ok(i) ? { img: imgs[i], ph: photos[i], full: false } : null;
+}
+
+function renderPage(page, idx, count, bundle, W, H, palette, imgs = []) {
   const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
   const base = mk(), b = base.getContext('2d');
   const [c0, c1, c2] = palette;
+  const photos = Array.isArray(bundle.photos) ? bundle.photos : [];
+  const use = photoFor(page, idx, count, photos, imgs);
   const g = b.createLinearGradient(0, 0, W, H);
   g.addColorStop(0, c0); g.addColorStop(1, c1);
   b.fillStyle = g; b.fillRect(0, 0, W, H);
-  // 장식 원
-  b.save(); b.globalAlpha = 0.18; b.fillStyle = c2;
-  b.beginPath(); b.arc(W * 0.92, H * 0.12, W * 0.38, 0, Math.PI * 2); b.fill();
-  b.globalAlpha = 0.10; b.beginPath(); b.arc(W * 0.05, H * 0.95, W * 0.30, 0, Math.PI * 2); b.fill();
-  b.restore();
+  if (use?.full) {
+    drawCoverImg(b, use.img, W, H);
+    // 글이 읽히도록: 전체를 어둡게 + 아래로 갈수록 바탕색
+    b.fillStyle = 'rgba(0,0,0,0.38)'; b.fillRect(0, 0, W, H);
+    const v = b.createLinearGradient(0, 0, 0, H);
+    v.addColorStop(0, hexA(c0, 0.25)); v.addColorStop(0.45, hexA(c0, 0.55)); v.addColorStop(1, hexA(c0, 0.92));
+    b.fillStyle = v; b.fillRect(0, 0, W, H);
+  } else if (use) {
+    b.save(); b.globalAlpha = 0.30; b.filter = 'blur(6px) saturate(0.8)'; drawCoverImg(b, use.img, W, H); b.restore();
+    const v = b.createLinearGradient(0, 0, W, H);
+    v.addColorStop(0, hexA(c0, 0.55)); v.addColorStop(1, hexA(c1, 0.70));
+    b.fillStyle = v; b.fillRect(0, 0, W, H);
+  } else {
+    // 장식 원
+    b.save(); b.globalAlpha = 0.18; b.fillStyle = c2;
+    b.beginPath(); b.arc(W * 0.92, H * 0.12, W * 0.38, 0, Math.PI * 2); b.fill();
+    b.globalAlpha = 0.10; b.beginPath(); b.arc(W * 0.05, H * 0.95, W * 0.30, 0, Math.PI * 2); b.fill();
+    b.restore();
+  }
 
   const pad = Math.round(W * 0.085);
   const isCover = idx === 0;
@@ -191,6 +243,14 @@ function renderPage(page, idx, count, bundle, W, H, palette) {
   b.fillText(HANDLE, pad, H - pad * 0.8);
   const num = `${idx + 1} / ${count}`;
   b.fillText(num, W - pad - b.measureText(num).width, H - pad * 0.8);
+  // 사진 출처: 사진을 쓴 장은 그 사진, 마지막 장은 이 묶음의 사진 모두
+  const credit = idx === count - 1 && photos.length ? creditsAll(photos) : use ? creditOf(use.ph) : '';
+  if (credit) {
+    b.font = `400 ${Math.round(W * 0.019)}px ${FONT}`;
+    b.fillStyle = 'rgba(255,255,255,0.62)';
+    const cw = Math.min(b.measureText(credit).width, W - pad * 2);
+    b.fillText(credit, W - pad - cw, H - pad * 0.8 - W * 0.045, W - pad * 2);
+  }
 
   // 큰 글 줄 (제목 + 본문) — 줄마다 따로 그려 떠오르게
   const sprites = [];
@@ -433,26 +493,41 @@ $('file').addEventListener('change', async (e) => {
 
 const safeName = (s, n) => String(s || '').replace(/[\\/:*?"<>|\s·.,]+/g, '').slice(0, n);
 
-function show(data, label) {
+async function show(data, label) {
   const box = $('bundles'); box.innerHTML = '';
   const bundles = Array.isArray(data?.bundles) ? data.bundles : [];
   if (!bundles.length) return setLoadMsg(`${label}: 묶음이 없습니다`, true);
   setLoadMsg(`${label}: 묶음 ${bundles.length}개`);
-  bundles.forEach((b, bi) => box.appendChild(bundleCard(data, b, bi)));
+  for (let bi = 0; bi < bundles.length; bi++) box.appendChild(await bundleCard(data, bundles[bi], bi));
 }
 
-function bundleCard(data, b, bi) {
+async function bundleCard(data, b, bi) {
   const el = document.createElement('section'); el.className = 'bundle';
   const pages = (b.pages || []).filter(p => p && (p.title || p.body));
   const [W, H] = SIZES[b.aspect] || SIZES['4:5'];
   const palette = PALETTES[(b.slot ?? bi) % PALETTES.length];
-  const layers = pages.map((p, i) => renderPage(p, i, pages.length, b, W, H, palette));
+  b.photos = (Array.isArray(b.photos) ? b.photos : []).filter(ph => ph && PHOTO_HOST.test(ph.url || '')).slice(0, 3);
+  const imgs = await Promise.all(b.photos.map(ph => loadPhoto(ph.url).catch(() => null)));
+  const layers = pages.map((p, i) => renderPage(p, i, pages.length, b, W, H, palette, imgs));
 
   const h = document.createElement('h2'); h.textContent = `#${b.slot ?? bi + 1} · ${b.post_at || ''} 게시 — ${b.topic || ''}`; el.appendChild(h);
   const meta = document.createElement('div'); meta.className = 'meta';
   meta.textContent = [b.why, b.music?.title ? `추천 음악: ${b.music.title} (${b.music.file_name || b.music.mood || ''})` : ''].filter(Boolean).join(' · ');
   el.appendChild(meta);
   if (b.caution) { const c = document.createElement('div'); c.className = 'caution'; c.textContent = b.caution; el.appendChild(c); }
+  if (b.photos.length) {
+    const pm = document.createElement('div'); pm.className = 'meta ev';
+    pm.append('배경 사진: ');
+    b.photos.forEach((ph, k) => {
+      if (k) pm.append(' · ');
+      const a = document.createElement('a');
+      const okPage = /^https:\/\/(unsplash\.com|www\.pexels\.com|pixabay\.com)\//.test(ph.page_url || '');
+      if (okPage) { a.href = ph.page_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      a.textContent = creditOf(ph) + (imgs[k] ? '' : ' [못 불러옴]');
+      pm.appendChild(a);
+    });
+    el.appendChild(pm);
+  }
 
   const strip = document.createElement('div'); strip.className = 'strip';
   layers.forEach(l => strip.appendChild(l.shot)); el.appendChild(strip);
@@ -524,7 +599,9 @@ function bundleCard(data, b, bi) {
 document.fonts?.load(`900 40px "Noto Sans KR"`).catch(() => {});
 document.fonts?.load(`400 40px "Noto Sans KR"`).catch(() => {});
 await document.fonts?.ready;
-if (new URLSearchParams(location.search).has('sample')) $('loadSample').click();
+const qs = new URLSearchParams(location.search);
+if (qs.has('sample')) $('loadSample').click();
+else if (/^[\w.-]+\.json$/.test(qs.get('data') || '')) loadUrl(new URL(qs.get('data'), location.href).href, qs.get('data'));
 </script>
 </body>
 </html>

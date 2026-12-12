@@ -43,7 +43,12 @@ X(@KuingBoy)에 하루 2번 올릴 FLOP 관련 카드 영상 묶음을 준비하
       "topic": "한 줄 주제",
       "why": "왜 지금 이 주제인지 한 줄",
       "pages": [
-        { "kicker": "FLOP 테스트넷", "title": "첫 장 제목", "body": "본문 두세 줄" }
+        { "kicker": "FLOP 테스트넷", "title": "첫 장 제목", "body": "본문 두세 줄", "photo": 0 }
+      ],
+      "photo_query": ["water faucet drop", "graphics card gpu"],
+      "photos": [
+        { "provider": "unsplash", "id": "…", "url": "https://images.unsplash.com/photo-…&w=1080",
+          "author": "작가 이름", "author_url": "https://unsplash.com/@…", "page_url": "https://unsplash.com/photos/…" }
       ],
       "x_text": "X 에 붙일 글. 첫 280자 안에 요점.",
       "evidence": [
@@ -60,6 +65,13 @@ X(@KuingBoy)에 하루 2번 올릴 FLOP 관련 카드 영상 묶음을 준비하
 - `pages` 는 4~6장. 첫 장은 표지, 마지막 장은 출처·마무리.
 - `evidence` 의 `url` 은 **글 하나의 주소**(…/status/숫자)만. 없으면 그 주제를 쓰지 않음.
 - `caution` 은 사칭·스캠 의심처럼 사람이 알아야 할 것이 있을 때만.
+- `photos` (없어도 됨, 0~3장): 무료 배경 사진. 다올 카드뉴스와 같은 방식 — **Unsplash**(루틴의 Unsplash 연결로 검색·다운로드 기록),
+  Pexels·Pixabay 도 형식은 같음. `url` 은 `images.unsplash.com` · `images.pexels.com` · `cdn.pixabay.com` 주소만 받음(그 밖은 버림).
+  파일은 저장소에 넣지 않고 원래 주소에서 바로 불러옴.
+- `pages[].photo` (없어도 됨): 그 장을 또렷한 사진 배경으로 쓸 때 `photos` 의 번호. 표지는 지정이 없으면 0번.
+  지정 없는 가운데 장은 사진을 흐리게 깔고, 마지막 장은 사진 없이 출처 모음.
+- 출처 표기: 사진을 쓴 장 아래에 `Photo: 작가 / Unsplash`, 마지막 장에 이 묶음 사진 작가 모두. X 글에는 따로 안 붙여도 됨(영상 안에 표기).
+- `photo_query` (없어도 됨): 루틴이 사진을 찾을 때 쓴 영어 검색어. 다음에 비슷한 사진을 피하는 데 씀.
 
 ## 배경음악
 
