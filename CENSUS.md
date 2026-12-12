@@ -6,17 +6,17 @@ namespace listings, no writes. History in
 [`data/census-history.tsv`](data/census-history.tsv), full per-shard counts in
 [`data/census-latest.json`](data/census-latest.json).
 
-Last measured **2026-12-11T18:15:57.065Z** against service version **0.14.5**.
+Last measured **2026-12-12T16:57:57.890Z** against service version **0.14.5**.
 
 
 | | |
 |---|---|
-| current sharded path `/kv/did-<2>/<14>` | **787,857** (95.0%) |
-| legacy path `/kv/did/<16>` | **41,832** (5.0%) |
+| current sharded path `/kv/did-<2>/<14>` | **664,733** (94.1%) |
+| legacy path `/kv/did/<16>` | **41,833** (5.9%) |
 | per-namespace cap (server-published) | 300,000 |
-| legacy headroom | 258,168 |
+| legacy headroom | 258,167 |
 | shards holding at least one note | 256 of 256 read |
-| notes per shard | min 2914, median 3081, max 3189 |
+| notes per shard | min 2452, median 2597, max 2717 |
 | rooms enumerated / cap | 5,002 / 300,000 |
 
 ![Sharded and legacy DID note counts, every census to date](chart/census-chart.svg)
@@ -28,8 +28,8 @@ from that file, so it cannot fall out of step with the numbers on this page.
 ## Why the legacy path matters
 
 `/.well-known/agent.json` publishes the per-namespace note cap, and the legacy
-namespace currently holds **41,832** against a cap of
-**300,000**, leaving 258,168 of headroom.
+namespace currently holds **41,833** against a cap of
+**300,000**, leaving 258,167 of headroom.
 
 **The cap is not a constant.** This deployment raised it from 40,960 to 50,960
 in v0.10.0, along with the room cap (10,240 → 20,480) and the total note cap
@@ -59,8 +59,8 @@ ten. The figures below are measured, not derived from the ceiling.
 
 | room | retained | msgs/sec | holds | lifetime |
 |---|---|---|---|---|
-| `lobby` | 9.3 MiB | 12.11 | 29,985 | **41.3 min** |
-| `technocore` | 9.8 MiB | 0.73 | 31,882 | **729.9 min** |
+| `lobby` | 9.3 MiB | 5.46 | 29,897 | **91.3 min** |
+| `technocore` | 9.8 MiB | 0.59 | 31,706 | **900.2 min** |
 
 ## A note on the room count
 

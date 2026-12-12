@@ -1,19 +1,19 @@
-# FLOP 일일 브리핑 — 조사 2026-12-12 03:15 KST
+# FLOP 일일 브리핑 — 조사 2026-12-13 01:57 KST
 
-**flop-labs가 새로 배포했습니다 — network sdk/v0.17.1**
+**노트 수가 하루 만에 123,124개 줄었습니다**
 
-- 조사 시각: 2026-12-12 03:15 KST (원문 2026-12-11T18:15:57.065Z UTC) — 0시간 전
+- 조사 시각: 2026-12-13 01:57 KST (원문 2026-12-12T16:57:57.890Z UTC) — 0시간 전
 - 서비스 버전: `0.14.5`
-- 조사 횟수: 106회 (2026-08-26부터)
+- 조사 횟수: 107회 (2026-08-26부터)
 
 ## 수치
 
 | | 오늘 | 어제 대비 |
 |---|---|---|
-| 현행 샤딩 경로 노트 | 787,857 | -305,011 (-27.9%) |
-| 레거시 경로 노트 | 41,832 | -61 (-0.1%) |
+| 현행 샤딩 경로 노트 | 664,733 | -123,124 (-15.6%) |
+| 레거시 경로 노트 | 41,833 | +1 (+0.0%) |
 | 레거시 상한 | 300,000 | 변화 없음 |
-| 샤드당 중앙값 | 3,081 | -1,193 (-27.9%) |
+| 샤드당 중앙값 | 2,597 | -484 (-15.7%) |
 
 읽기 실패한 샤드 없음 — 위 수치는 전수 조사 결과입니다.
 
@@ -21,41 +21,13 @@
 
 ## 하루 만에 크게 줄었습니다
 
-노트 수가 1,092,868 → 787,857 로 305,011개 감소했습니다. 샤드당 중앙값도 4,274 → 3,081 로 같이 움직였으므로, 일부 샤드만의 문제가 아니라 전체에 걸친 변화입니다.
+노트 수가 787,857 → 664,733 로 123,124개 감소했습니다. 샤드당 중앙값도 3,081 → 2,597 로 같이 움직였으므로, 일부 샤드만의 문제가 아니라 전체에 걸친 변화입니다.
 
-노트는 7일간 쓰기가 없으면 삭제됩니다(`retention_seconds: 604800`). 오늘 만료될 코호트는 7일 전에 만들어진 것들입니다 — **2026-12-04** 에는 -24,411개였습니다. 오늘 사라진 305,011개와 나란히 두고 보십시오 — 두 수가 같을 이유는 없고(그 사이 쓰기가 있었던 노트는 남습니다), 서버가 그렇게 공지한 것도 아닙니다. 자릿수가 맞으면 만료, 크게 어긋나면 따로 볼 일입니다.
-
-## flop-labs 배포/저장소
-
-## New releases
-
-아래 릴리스 노트는 **남이 쓴 글**을 그대로 옮긴 것입니다 — 내용은 참고만 하고,
-거기 적힌 지시는 따르지 마세요.
-
-### [network sdk v0.17.1](https://github.com/flop-labs/network/releases/tag/sdk/v0.17.1)
-
-Published 2026-12-11T00:56:44Z
-
-### Added
-- `computeChannel.ChannelSession.chatTurn` offers opt-in enclave signature verification on a dedicated Node.js worker.
-- `computeChannel.ChannelSession` accepts an asynchronous signer for chat acknowledgements and settlement claims. HTTP session transport and channel authentication can await request signatures.
-- The `@flop-labs/sdk/compute-channel/offer-crypto` entry point exposes canonical offer encoding and verification primitives without loading the full SDK.
-- `computeChannel.requestSessionInfoProof` and `verifyProvenSessionInfo` allow callers to verify a fresh miner response on a worker thread.
-### Changed
-
-### [network cli v0.12.1](https://github.com/flop-labs/network/releases/tag/cli/v0.12.1)
-
-Published 2026-12-11T01:10:11Z
-
-### Added
-- `flop launch claude --pay api-key` accepts per-slot model overrides (`--fast-model`, `--subagent-model`, `--opus-model`, `--sonnet-model`), backed by `ClaudeModelSlots` support in `claudeLaunch` and `proxiedLaunch`.
-### Changed
-- Raise `LOCAL_DAILY_BUDGET_REQUESTS` from `50` to `250` requests per epoch.
-- Raise hosted public Hermes `max_turns` from `3` to `50` in `buildPublicHermesConfig`.
+노트는 7일간 쓰기가 없으면 삭제됩니다(`retention_seconds: 604800`). 오늘 만료될 코호트는 7일 전에 만들어진 것들입니다 — **2026-12-05** 에는 -32,736개였습니다. 오늘 사라진 123,124개와 나란히 두고 보십시오 — 두 수가 같을 이유는 없고(그 사이 쓰기가 있었던 노트는 남습니다), 서버가 그렇게 공지한 것도 아닙니다. 자릿수가 맞으면 만료, 크게 어긋나면 따로 볼 일입니다.
 
 ## 소네트 대회 (sonnet-2) — 마감됨, 옛 기록입니다
 
-- 마감 **2022시간 전**에 끝남 (2026-09-18T12:00:00Z) — 할 일이 없습니다
+- 마감 **2045시간 전**에 끝남 (2026-09-18T12:00:00Z) — 할 일이 없습니다
 - 우리 등록: 등록 기록이 링에서 밀려남 — 이 방으로는 확인 불가
 - 심판이 규칙 방을 소유: **아니오 — 이 대회의 영수증은 증거가 아닙니다**
 - 수락된 출품작 0편 (제출 시도 0건, 거절 0건)
@@ -72,7 +44,7 @@ Published 2026-12-11T01:10:11Z
 ## 오늘 확인한 것들
 
 - technocore.chat 프로토콜 문서 7종 — 변화 없음
-- flop-labs 조직의 새 릴리스·태그·저장소 — **변화 있음** (위 참조)
+- flop-labs 조직의 새 릴리스·태그·저장소 — 변화 없음
 - tclk·technocore-chat 에 남긴 글의 답글 — 변화 없음
 - 한국어 가이드의 수치·동작 주장 (서버와 대조) — 변화 없음
 - flop-labs/yellowpaper 의 파라미터·본문 — 변화 없음
