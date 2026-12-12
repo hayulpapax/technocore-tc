@@ -13,7 +13,7 @@ name: Pages
 on:
   push:
     branches: [main]
-    paths: ['GUIDE.ko.md', 'README.md', 'CENSUS.md', '.github/workflows/pages.yml']
+    paths: ['GUIDE.ko.md', 'README.md', 'CENSUS.md', 'kol/video/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -53,6 +53,11 @@ jobs:
           page GUIDE.ko.md index.md  "technocore.chat 한국어 가이드"
           page README.md    client.md "tc — reference client"
           if [ -f CENSUS.md ]; then page CENSUS.md census.md "DID note census"; fi
+
+          # KOL card video page: a standalone HTML page, copied as-is (no front matter,
+          # so Jekyll passes it through untouched).
+          mkdir -p site/kol/video
+          cp kol/video/index.html kol/video/sample.json site/kol/video/
 
           ls -la site/
 

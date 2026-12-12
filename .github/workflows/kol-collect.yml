@@ -1,0 +1,51 @@
+# Save the day's @flop_labs and @CryptoHayes posts to kol/raw/ for the KOL topic routine.
+#
+# The routine runs in a cloud session that cannot reach x.com or fxtwitter, but it can read
+# this repository. Runs at 06:00 KST, before the routine (07:10 and 16:10 KST), and again
+# at 15:00 KST so the afternoon bundle sees the day's later posts.
+
+name: KOL collect
+
+on:
+  schedule:
+    - cron: '0 21 * * *'   # 06:00 KST
+    - cron: '0 6 * * *'    # 15:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kol-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # Fails (and mails the owner) when an account can't be read, after saving the other.
+      - name: Read both accounts
+        id: read
+        run: node tools/kol-collect.mjs
+
+      - name: Commit
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898283+github-actions[bot]@users.noreply.github.com'
+          git add kol/raw
+          if git diff --cached --quiet; then echo 'nothing new'; exit 0; fi
+          git commit -m "kol: raw X posts $(TZ=Asia/Seoul date +%F)"
+          for i in 1 2 3; do
+            git pull --rebase --quiet && git push && exit 0
+            sleep $((i * 10))
+          done
+          exit 1

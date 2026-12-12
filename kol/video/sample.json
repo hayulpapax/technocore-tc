@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-12",
+  "note": "영상 페이지 시험용 예시. 내용은 flop.finance/official(2026-12-11 확인) 기준의 설명형 주제.",
+  "bundles": [
+    {
+      "slot": 1,
+      "post_at": "12:30",
+      "topic": "FLOP 공식 출처 구분법",
+      "why": "사칭 계정·가짜 에어드랍 글이 늘 때 먼저 알려 둘 기본 정보",
+      "pages": [
+        {
+          "kicker": "FLOP 기초",
+          "title": "진짜 FLOP 소식은 어디서 볼까?",
+          "body": "사칭 계정이 많아요. 공식 출처만 기억하면 됩니다."
+        },
+        {
+          "kicker": "공식 X",
+          "title": "X 공식 계정은 하나",
+          "body": "@flop_labs 만 공식입니다. 비슷한 이름은 모두 다른 사람이에요."
+        },
+        {
+          "kicker": "공식 도메인",
+          "title": "주소는 이것뿐",
+          "body": "flop.finance · flop.network · docs.flop.network · flopscan.io"
+        },
+        {
+          "kicker": "주의",
+          "title": "없는 것도 알아두기",
+          "body": "공식 디스코드·텔레그램은 없어요. 지금 진행 중인 토큰·클레임·에어드랍도 없습니다."
+        },
+        {
+          "kicker": "정리",
+          "title": "시드 문구를 묻는다면 100% 가짜",
+          "body": "출처: flop.finance/official (2026-12-11 기준)"
+        }
+      ],
+      "x_text": "FLOP 소식, 어디서 봐야 진짜일까요?\n\n공식 X 는 @flop_labs 하나뿐이고, 공식 디스코드·텔레그램은 없습니다. 지금 진행 중인 토큰 클레임·에어드랍도 없어요. 시드 문구나 입금을 요구하면 사칭입니다.\n\n공식 목록: https://flop.finance/official\n#FLOP",
+      "evidence": [
+        {
+          "url": "https://flop.finance/official",
+          "by": "flop.finance",
+          "label": "공식 페이지"
+        }
+      ],
+      "music": {
+        "mood": "calm",
+        "file_name": "",
+        "title": "(Pixabay 잔잔함 곡 중 하나)"
+      },
+      "aspect": "4:5",
+      "caution": ""
+    }
+  ]
+}

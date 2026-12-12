@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLOP KOL 카드 영상</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<!--
+  FLOP KOL 카드 영상 만들기 — 모든 처리는 이 브라우저 안에서만 합니다.
+  inbox/날짜.json 을 불러와 묶음마다 카드를 그리고, 고른 음악을 섞어 MP4 로 내려받습니다.
+  영상 효과(밀기·서서히·확대, 천천히 확대, 장 막대, 글자 떠오르기)와 음악 섞기는
+  다올 카드뉴스 영상(lib/cardnews/deck-video*.ts, video-audio.ts)을 옮긴 것입니다.
+  X 에 올리는 것은 사람이 직접 합니다. 이 페이지는 어디에도 글을 올리지 않습니다.
+-->
+<style>
+  :root { --bg:#0f1115; --panel:#181b22; --line:#2a2f3a; --text:#e8eaf0; --muted:#9aa3b2; --accent:#7c5cff; --ok:#3ecf8e; --warn:#f5a524; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.6 "Noto Sans KR", system-ui, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:16px; }
+  .bar label { color: var(--muted); font-size: 13px; }
+  input[type=date], select, input[type=range] { background:#0b0d11; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 8px; font:inherit; }
+  button { background:#232835; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:7px 12px; font:inherit; cursor:pointer; }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); border-color: var(--accent); color:#fff; }
+  button:disabled { opacity:.5; cursor:default; }
+  .msg { font-size: 13px; color: var(--muted); }
+  .msg.err { color: #ff6b6b; }
+  .bundle { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:18px; }
+  .bundle h2 { font-size:16px; margin:0 0 4px; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .caution { background: color-mix(in srgb, var(--warn) 15%, transparent); border:1px solid var(--warn); border-radius:8px; padding:8px 10px; margin:8px 0; font-size:13px; }
+  .strip { display:flex; gap:8px; overflow-x:auto; padding:10px 0; }
+  .strip canvas { height: 220px; width:auto; border-radius:6px; flex: 0 0 auto; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px; }
+  textarea { width:100%; min-height:110px; background:#0b0d11; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:10px; font:inherit; resize:vertical; }
+  .ev a { color: #9db4ff; word-break: break-all; }
+  .preview { display:none; margin-top:10px; }
+  .preview canvas { max-width:100%; max-height:70vh; border-radius:8px; background:#000; }
+  progress { width: 180px; }
+  .note { color: var(--muted); font-size: 12px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>FLOP KOL 카드 영상</h1>
+  <p class="sub">하루 묶음을 불러와 카드 영상(MP4)을 만들고, X 글을 복사해 직접 올립니다.</p>
+
+  <div class="bar">
+    <label>날짜 <input type="date" id="date"></label>
+    <button id="loadDate">저장소에서 불러오기</button>
+    <button id="loadFile">파일 열기</button>
+    <input type="file" id="file" accept="application/json,.json" hidden>
+    <button id="loadSample">예시 열기</button>
+    <span class="msg" id="loadMsg"></span>
+  </div>
+
+  <div class="bar">
+    <label>배경음악 <input type="file" id="music" accept="audio/*"></label>
+    <label>음량 <input type="range" id="vol" min="0" max="1" step="0.05" value="0.6"></label>
+    <label>앞부분 건너뛰기 <select id="offset"><option value="0">0초</option><option value="5">5초</option><option value="10">10초</option><option value="20">20초</option><option value="30">30초</option></select></label>
+    <label>넘김 <select id="transition"><option value="slide">밀기</option><option value="fade">서서히</option><option value="zoom">확대</option></select></label>
+    <label>속도 <select id="speed"><option value="fast">빠르게</option><option value="normal" selected>보통</option><option value="slow">느리게</option></select></label>
+    <span class="msg" id="musicMsg">음악을 고르지 않으면 소리 없는 영상이 됩니다.</span>
+  </div>
+
+  <div id="bundles"></div>
+
+  <p class="note">
+    음악은 <b>Pixabay 곡(목록의 usable=yes)</b>만 쓰세요. Mixkit 곡은 약관을 확인하기 전엔 쓰지 않습니다.
+    공식 X 는 @flop_labs 하나뿐이고, FLOP 은 시드 문구·입금을 요구하지 않습니다.
+  </p>
+</main>
+
+<script type="module">
+// ---------- 설정 ----------
+const REPO = 'hayulpapax/technocore-tc';
+const RAW = (path) => `https://raw.githubusercontent.com/${REPO}/main/${path}`;
+const MB_URLS = [
+  'https://esm.sh/mediabunny@1.66.7',
+  'https://cdn.jsdelivr.net/npm/mediabunny@1.66.7/+esm',
+];
+const FPS = 30, ZOOM = 0.04, BITRATE = 5_000_000;
+const SIZES = { '4:5': [1080, 1350], '9:16': [1080, 1920], '1:1': [1080, 1080] };
+const HANDLE = '@KuingBoy';
+
+// ---------- 시간표 (deck-video-core.ts 그대로) ----------
+const SPEED_FACTOR = { fast: 0.7, normal: 1, slow: 1.35 };
+const TRANSITION_MS = { slide: 500, fade: 600, zoom: 600 };
+const TAIL_MS = 400;
+const pageText = (p) => [p.kicker, p.title, p.body].filter(Boolean).join(' ');
+function pageHoldMs(page, speed) {
+  const chars = page ? pageText(page).replace(/\s+/g, '').length : 0;
+  const base = Math.min(6000, Math.max(2500, 1800 + chars * 28));
+  return Math.round((base * SPEED_FACTOR[speed]) / 100) * 100;
+}
+const RISE = { start: 120, step: 120, dur: 480, lift: 36 };
+const riseStep = (n, hold) => n <= 1 ? 0 : Math.max(30, Math.min(RISE.step, (hold * 0.45 - RISE.start - RISE.dur) / (n - 1)));
+const riseEnd = (n, hold) => n === 0 ? 0 : RISE.start + riseStep(n, hold) * (n - 1) + RISE.dur;
+function riseAt(local, k, n, hold) {
+  const t = (local - RISE.start - riseStep(n, hold) * k) / RISE.dur;
+  if (t <= 0) return 0;
+  if (t >= 1) return 1;
+  return 1 - Math.pow(1 - t, 3);
+}
+function buildTimeline(holds, transition) {
+  const tr = TRANSITION_MS[transition];
+  const starts = []; let t = 0;
+  holds.forEach((h, i) => { starts.push(t); t += h + (i < holds.length - 1 ? tr : 0); });
+  return { holds, transitionMs: tr, starts, total: t + TAIL_MS };
+}
+function frameAt(tl, t) {
+  const n = tl.holds.length;
+  for (let i = 0; i < n; i++) {
+    const s = tl.starts[i], endHold = s + tl.holds[i];
+    if (i === n - 1 || t < endHold + tl.transitionMs) {
+      if (t < endHold || i === n - 1) return { i, local: Math.max(0, t - s), p: null };
+      return { i, local: t - s, p: (t - endHold) / tl.transitionMs };
+    }
+  }
+  return { i: n - 1, local: 0, p: null };
+}
+
+// ---------- 카드 그리기 ----------
+const PALETTES = [
+  ['#1b1040', '#3a1d8f', '#7c5cff'],
+  ['#0d1f2d', '#12456b', '#3fb6ff'],
+  ['#1d0f24', '#5a1a5e', '#ff5cc8'],
+  ['#0f201a', '#145a42', '#3ecf8e'],
+];
+const FONT = '"Noto Sans KR", system-ui, sans-serif';
+
+function wrap(ctx, text, maxW) {
+  const out = [];
+  for (const para of String(text || '').split(/\n/)) {
+    let line = '';
+    // 한국어는 낱말 사이가 아니어도 줄을 바꿀 수 있지만, 가능하면 띄어쓰기에서 자름
+    const tokens = para.split(/(\s+)/);
+    for (const tok of tokens) {
+      const tryLine = line + tok;
+      if (ctx.measureText(tryLine).width <= maxW || !line.trim()) {
+        if (ctx.measureText(tryLine).width <= maxW) { line = tryLine; continue; }
+        // 한 토큰이 너무 길면 글자 단위로
+        for (const ch of tok) {
+          if (ctx.measureText(line + ch).width > maxW && line) { out.push(line.trimEnd()); line = ch.trimStart(); }
+          else line += ch;
+        }
+        continue;
+      }
+      out.push(line.trimEnd());
+      line = tok.trimStart();
+    }
+    if (line.trim()) out.push(line.trimEnd());
+  }
+  return out;
+}
+
+/** 장 하나 → { shot: 완성 그림, base: 글 없는 바탕, sprites: 큰 글 줄 그림들 } */
+function renderPage(page, idx, count, bundle, W, H, palette) {
+  const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
+  const base = mk(), b = base.getContext('2d');
+  const [c0, c1, c2] = palette;
+  const g = b.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, c0); g.addColorStop(1, c1);
+  b.fillStyle = g; b.fillRect(0, 0, W, H);
+  // 장식 원
+  b.save(); b.globalAlpha = 0.18; b.fillStyle = c2;
+  b.beginPath(); b.arc(W * 0.92, H * 0.12, W * 0.38, 0, Math.PI * 2); b.fill();
+  b.globalAlpha = 0.10; b.beginPath(); b.arc(W * 0.05, H * 0.95, W * 0.30, 0, Math.PI * 2); b.fill();
+  b.restore();
+
+  const pad = Math.round(W * 0.085);
+  const isCover = idx === 0;
+  // 머리: 분류 칩
+  if (page.kicker) {
+    b.font = `700 ${Math.round(W * 0.03)}px ${FONT}`;
+    const kw = b.measureText(page.kicker).width + W * 0.04;
+    const ky = isCover ? H * 0.30 : H * 0.12;
+    b.fillStyle = c2; roundRect(b, pad, ky, kw, W * 0.058, W * 0.012); b.fill();
+    b.fillStyle = '#ffffff'; b.textBaseline = 'middle';
+    b.fillText(page.kicker, pad + W * 0.02, ky + W * 0.029);
+  }
+  // 바닥: 계정·장 번호
+  b.textBaseline = 'alphabetic';
+  b.font = `500 ${Math.round(W * 0.026)}px ${FONT}`;
+  b.fillStyle = 'rgba(255,255,255,0.75)';
+  b.fillText(HANDLE, pad, H - pad * 0.8);
+  const num = `${idx + 1} / ${count}`;
+  b.fillText(num, W - pad - b.measureText(num).width, H - pad * 0.8);
+
+  // 큰 글 줄 (제목 + 본문) — 줄마다 따로 그려 떠오르게
+  const sprites = [];
+  const maxW = W - pad * 2;
+  const titleSize = Math.round(W * (isCover ? 0.085 : 0.066));
+  const bodySize = Math.round(W * 0.042);
+  const ctx = base.getContext('2d');
+  ctx.font = `900 ${titleSize}px ${FONT}`;
+  const tLines = wrap(ctx, page.title, maxW).slice(0, 4);
+  ctx.font = `400 ${bodySize}px ${FONT}`;
+  const bLines = wrap(ctx, page.body, maxW).slice(0, 9);
+  const tLH = titleSize * 1.28, bLH = bodySize * 1.62, gap = bodySize * 0.9;
+  const blockH = tLines.length * tLH + (bLines.length ? gap + bLines.length * bLH : 0);
+  let y = isCover ? H * 0.30 + W * 0.10 : Math.max(H * 0.12 + W * 0.10, (H - blockH) / 2);
+  const addLine = (text, font, size, color, lh) => {
+    const c = document.createElement('canvas');
+    const cx = c.getContext('2d'); cx.font = font;
+    c.width = Math.ceil(Math.min(maxW, cx.measureText(text).width) + 4); c.height = Math.ceil(lh);
+    const cc = c.getContext('2d'); cc.font = font; cc.fillStyle = color; cc.textBaseline = 'top';
+    cc.fillText(text, 0, (lh - size) / 2);
+    sprites.push({ img: c, x: pad, y });
+    y += lh;
+  };
+  for (const t of tLines) addLine(t, `900 ${titleSize}px ${FONT}`, titleSize, '#ffffff', tLH);
+  if (bLines.length) y += gap;
+  for (const t of bLines) addLine(t, `400 ${bodySize}px ${FONT}`, bodySize, 'rgba(255,255,255,0.88)', bLH);
+
+  const shot = mk(), s = shot.getContext('2d');
+  s.drawImage(base, 0, 0);
+  for (const sp of sprites) s.drawImage(sp.img, sp.x, sp.y);
+  return { shot, base, sprites };
+}
+function roundRect(c, x, y, w, h, r) {
+  c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+}
+
+// ---------- 영상 그림판 (deck-video.ts makePainter 를 옮김) ----------
+function makePainter(layers, deck, opt) {
+  const shots = layers.map(l => l.shot);
+  const W = shots[0].width, H = shots[0].height;
+  const out = document.createElement('canvas'); out.width = W; out.height = H;
+  const ctx = out.getContext('2d');
+  const tl = buildTimeline(shots.map((_, i) => pageHoldMs(deck[i], opt.speed)), opt.transition);
+  const ease = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  const scratch = document.createElement('canvas'); scratch.width = W; scratch.height = H;
+  const sctx = scratch.getContext('2d');
+  const pageAt = (i, local) => {
+    const L = layers[i];
+    if (local === null) return L.base;
+    const n = L.sprites.length, hold = tl.holds[i];
+    if (local >= riseEnd(n, hold)) return L.shot;
+    sctx.clearRect(0, 0, W, H); sctx.drawImage(L.base, 0, 0);
+    L.sprites.forEach((s, k) => {
+      const e = riseAt(local, k, n, hold); if (e <= 0) return;
+      sctx.globalAlpha = e; sctx.drawImage(s.img, s.x, s.y + (1 - e) * RISE.lift);
+    });
+    sctx.globalAlpha = 1;
+    return scratch;
+  };
+  const drawCard = (img, offsetX, zoom, alpha = 1, boxScale = 1) => {
+    ctx.save(); ctx.globalAlpha = alpha;
+    const bw = W * boxScale, bh = H * boxScale, bx = offsetX + (W - bw) / 2, by = (H - bh) / 2;
+    ctx.beginPath(); ctx.rect(bx, by, bw, bh); ctx.clip();
+    const zw = bw * (1 + zoom), zh = bh * (1 + zoom);
+    ctx.drawImage(img, bx - (zw - bw) / 2, by - (zh - bh) / 2, zw, zh);
+    ctx.restore();
+  };
+  const drawProgress = (i, frac) => {
+    const n = shots.length, pad = Math.round(W * 0.04), gap = Math.max(4, Math.round(W * 0.008));
+    const hgt = Math.max(4, Math.round(W * 0.006)), y = Math.round(hgt * 2.5), seg = (W - pad * 2 - gap * (n - 1)) / n;
+    for (let k = 0; k < n; k++) {
+      const x = pad + k * (seg + gap);
+      ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(x, y, seg, hgt);
+      const f = k < i ? 1 : k === i ? frac : 0;
+      if (f > 0) { ctx.fillStyle = 'rgba(255,255,255,0.95)'; ctx.fillRect(x, y, seg * f, hgt); }
+    }
+  };
+  const paint = (t) => {
+    ctx.fillStyle = '#111'; ctx.fillRect(0, 0, W, H);
+    const { i, local, p } = frameAt(tl, t);
+    const hold = tl.holds[i], z = ZOOM * Math.min(1, local / hold);
+    if (p === null) { drawCard(pageAt(i, local), 0, z); drawProgress(i, Math.min(1, local / hold)); return; }
+    const e = ease(Math.min(1, Math.max(0, p)));
+    if (opt.transition === 'slide') { drawCard(shots[i], -e * W, ZOOM); drawCard(pageAt(i + 1, null), (1 - e) * W, 0); }
+    else if (opt.transition === 'fade') { drawCard(shots[i], 0, ZOOM); drawCard(pageAt(i + 1, null), 0, 0, e); }
+    else { drawCard(shots[i], 0, ZOOM + 0.25 * e, 1 - e); drawCard(pageAt(i + 1, null), 0, 0, e, 0.9 + 0.1 * e); }
+    drawProgress(e < 0.5 ? i : i + 1, e < 0.5 ? 1 : 0);
+  };
+  return { canvas: out, tl, paint };
+}
+
+// ---------- 음악 (video-audio.ts 를 옮김) ----------
+function playMusic(ac, buf, m, durationMs, out) {
+  const src = ac.createBufferSource(); src.buffer = buf;
+  src.loop = buf.duration - m.offsetSec < durationMs / 1000;
+  if (src.loop) { src.loopStart = Math.min(m.offsetSec, Math.max(0, buf.duration - 1)); src.loopEnd = buf.duration; }
+  const g = ac.createGain(), now = ac.currentTime, dur = durationMs / 1000;
+  g.gain.setValueAtTime(0, now);
+  g.gain.linearRampToValueAtTime(m.volume, now + 0.5);
+  g.gain.setValueAtTime(m.volume, now + Math.max(0.5, dur - 2));
+  g.gain.linearRampToValueAtTime(0, now + dur);
+  src.connect(g).connect(out);
+  src.start(now, Math.min(m.offsetSec, Math.max(0, buf.duration - 0.1)));
+  src.stop(now + dur + 0.1);
+  return src;
+}
+async function mixMusic(buf, m, durationMs) {
+  const rate = 48000;
+  const off = new OfflineAudioContext(2, Math.ceil((durationMs / 1000) * rate), rate);
+  playMusic(off, buf, m, durationMs, off.destination);
+  return off.startRendering();
+}
+
+// ---------- 압축 (deck-video.ts encodeFast / recordRealtime 를 옮김) ----------
+let mbPromise = null;
+async function loadMediabunny() {
+  if (!mbPromise) mbPromise = (async () => {
+    for (const u of MB_URLS) { try { return await import(u); } catch (e) { console.warn('mediabunny', u, e); } }
+    return null;
+  })();
+  return mbPromise;
+}
+const yieldNow = () => new Promise(ok => { const ch = new MessageChannel(); ch.port1.onmessage = () => ok(); ch.port2.postMessage(null); });
+
+async function encodeFast(pt, onProgress, audio) {
+  if (typeof VideoEncoder === 'undefined') return null;
+  const mb = await loadMediabunny(); if (!mb) return null;
+  const { width, height } = pt.canvas;
+  if (!(await mb.canEncodeVideo('avc', { width, height, bitrate: BITRATE }).catch(() => false))) return null;
+  if (audio && !(await mb.canEncodeAudio('aac', { numberOfChannels: 2, sampleRate: audio.sampleRate }).catch(() => false))) return null;
+  const output = new mb.Output({ format: new mb.Mp4OutputFormat({ fastStart: 'in-memory' }), target: new mb.BufferTarget() });
+  const src = new mb.CanvasSource(pt.canvas, { codec: 'avc', bitrate: BITRATE, bitrateMode: 'variable', keyFrameInterval: 2 });
+  output.addVideoTrack(src, { frameRate: FPS });
+  const asrc = audio ? new mb.AudioBufferSource({ codec: 'aac', quality: mb.QUALITY_HIGH }) : null;
+  if (asrc) output.addAudioTrack(asrc);
+  let finished = false;
+  try {
+    await output.start();
+    if (asrc) { await asrc.add(audio); asrc.close(); }
+    const frames = Math.ceil((pt.tl.total / 1000) * FPS);
+    for (let f = 0; f < frames; f++) {
+      pt.paint((f * 1000) / FPS);
+      await src.add(f / FPS, 1 / FPS);
+      if (f % 10 === 0) { onProgress(f / frames); await yieldNow(); }
+    }
+    src.close();
+    await output.finalize();
+    finished = true;
+  } finally {
+    if (!finished) await output.cancel().catch(() => undefined);
+  }
+  onProgress(1);
+  return output.target.buffer ? new Blob([output.target.buffer], { type: 'video/mp4' }) : null;
+}
+
+function pickRecType(withAudio) {
+  if (typeof MediaRecorder === 'undefined') return null;
+  const mp4 = withAudio ? ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a', 'video/mp4'] : ['video/mp4;codecs=avc1.42E01E', 'video/mp4'];
+  for (const m of mp4) if (MediaRecorder.isTypeSupported(m)) return { mime: m, ext: 'mp4' };
+  for (const m of withAudio ? ['video/webm;codecs=vp9,opus', 'video/webm'] : ['video/webm;codecs=vp9', 'video/webm']) if (MediaRecorder.isTypeSupported(m)) return { mime: m, ext: 'webm' };
+  return null;
+}
+async function recordRealtime(pt, onProgress, music) {
+  const type = pickRecType(!!music);
+  if (!type) throw new Error('이 브라우저는 영상 만들기를 지원하지 않습니다. 크롬이나 엣지에서 열어 주세요');
+  const total = pt.tl.total;
+  pt.paint(0);
+  const stream = pt.canvas.captureStream(FPS);
+  let ac = null;
+  try {
+    let dest = null;
+    if (music) { ac = new AudioContext(); await ac.resume(); dest = ac.createMediaStreamDestination(); dest.stream.getAudioTracks().forEach(t => stream.addTrack(t)); }
+    const r = new MediaRecorder(stream, { mimeType: type.mime, videoBitsPerSecond: BITRATE, audioBitsPerSecond: 160000 });
+    const chunks = []; r.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+    const done = new Promise(ok => { r.onstop = ok; });
+    r.start(500);
+    if (music) playMusic(ac, music.buf, music.settings, total, dest);
+    const t0 = performance.now();
+    await new Promise(ok => { const tick = () => { const t = performance.now() - t0; pt.paint(Math.min(t, total)); onProgress(Math.min(1, t / total)); if (t >= total) ok(); else setTimeout(tick, 1000 / FPS); }; tick(); });
+    r.stop(); await done;
+    return { blob: new Blob(chunks, { type: type.mime.split(';')[0] }), ext: type.ext };
+  } finally {
+    stream.getTracks().forEach(t => t.stop());
+    if (ac) ac.close().catch(() => {});
+  }
+}
+
+async function makeVideo(layers, deck, opt, music, onProgress) {
+  const pt = makePainter(layers, deck, opt);
+  try {
+    const audio = music ? await mixMusic(music.buf, music.settings, pt.tl.total) : null;
+    const blob = await encodeFast(pt, r => onProgress(r, true), audio);
+    if (blob) return { blob, ext: 'mp4', fast: true, seconds: pt.tl.total / 1000 };
+  } catch (e) { console.warn('빠른 압축 실패, 녹화로 만듦', e); }
+  const r = await recordRealtime(pt, x => onProgress(x, false), music);
+  return { ...r, fast: false, seconds: pt.tl.total / 1000 };
+}
+
+function download(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = Object.assign(document.createElement('a'), { href: url, download: name });
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1000);
+}
+
+// ---------- 화면 ----------
+const $ = (id) => document.getElementById(id);
+const todayKst = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+$('date').value = todayKst();
+let music = null; // { buf, name }
+
+$('music').addEventListener('change', async (e) => {
+  const f = e.target.files?.[0]; if (!f) { music = null; return; }
+  const ac = new AudioContext();
+  try { music = { buf: await ac.decodeAudioData(await f.arrayBuffer()), name: f.name }; $('musicMsg').textContent = `음악: ${f.name} (${Math.round(music.buf.duration)}초)`; $('musicMsg').className = 'msg'; }
+  catch { music = null; $('musicMsg').textContent = '음악 파일을 읽지 못했습니다. MP3·WAV·M4A 파일을 골라 주세요'; $('musicMsg').className = 'msg err'; }
+  finally { ac.close(); }
+});
+
+function setLoadMsg(t, err) { $('loadMsg').textContent = t; $('loadMsg').className = 'msg' + (err ? ' err' : ''); }
+
+async function loadUrl(url, label) {
+  setLoadMsg(`${label} 불러오는 중…`);
+  try {
+    const res = await fetch(url, { cache: 'no-store' });
+    if (res.status === 404) return setLoadMsg(`${label}: 아직 없습니다 (루틴이 만들기 전이거나 저장소에 올라가지 않음)`, true);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    show(await res.json(), label);
+  } catch (e) { setLoadMsg(`${label}: 불러오지 못했습니다 (${e.message})`, true); }
+}
+$('loadDate').onclick = () => loadUrl(RAW(`kol/inbox/${$('date').value}.json`), $('date').value);
+$('loadSample').onclick = () => loadUrl(new URL('sample.json', location.href).href, '예시');
+$('loadFile').onclick = () => $('file').click();
+$('file').addEventListener('change', async (e) => {
+  const f = e.target.files?.[0]; if (!f) return;
+  try { show(JSON.parse(await f.text()), f.name); } catch (err) { setLoadMsg(`${f.name}: JSON 이 아닙니다`, true); }
+  e.target.value = '';
+});
+
+const safeName = (s, n) => String(s || '').replace(/[\\/:*?"<>|\s·.,]+/g, '').slice(0, n);
+
+function show(data, label) {
+  const box = $('bundles'); box.innerHTML = '';
+  const bundles = Array.isArray(data?.bundles) ? data.bundles : [];
+  if (!bundles.length) return setLoadMsg(`${label}: 묶음이 없습니다`, true);
+  setLoadMsg(`${label}: 묶음 ${bundles.length}개`);
+  bundles.forEach((b, bi) => box.appendChild(bundleCard(data, b, bi)));
+}
+
+function bundleCard(data, b, bi) {
+  const el = document.createElement('section'); el.className = 'bundle';
+  const pages = (b.pages || []).filter(p => p && (p.title || p.body));
+  const [W, H] = SIZES[b.aspect] || SIZES['4:5'];
+  const palette = PALETTES[(b.slot ?? bi) % PALETTES.length];
+  const layers = pages.map((p, i) => renderPage(p, i, pages.length, b, W, H, palette));
+
+  const h = document.createElement('h2'); h.textContent = `#${b.slot ?? bi + 1} · ${b.post_at || ''} 게시 — ${b.topic || ''}`; el.appendChild(h);
+  const meta = document.createElement('div'); meta.className = 'meta';
+  meta.textContent = [b.why, b.music?.title ? `추천 음악: ${b.music.title} (${b.music.file_name || b.music.mood || ''})` : ''].filter(Boolean).join(' · ');
+  el.appendChild(meta);
+  if (b.caution) { const c = document.createElement('div'); c.className = 'caution'; c.textContent = b.caution; el.appendChild(c); }
+
+  const strip = document.createElement('div'); strip.className = 'strip';
+  layers.forEach(l => strip.appendChild(l.shot)); el.appendChild(strip);
+
+  const ta = document.createElement('textarea'); ta.value = b.x_text || ''; el.appendChild(ta);
+  const count = document.createElement('div'); count.className = 'meta';
+  const upd = () => { count.textContent = `${[...ta.value].length}자 (X 는 앞 280자까지 바로 보임)`; };
+  ta.addEventListener('input', upd); upd(); el.appendChild(count);
+
+  if (Array.isArray(b.evidence) && b.evidence.length) {
+    const ev = document.createElement('div'); ev.className = 'meta ev';
+    ev.append('근거: ');
+    b.evidence.forEach((e, k) => {
+      if (k) ev.append(' · ');
+      const ok = /^https:\/\/(x\.com|twitter\.com)\/\w+\/status\/\d+/.test(e.url || '') || /^https:\/\/([\w-]+\.)*(flop\.finance|flop\.network|flopscan\.io)\//.test(e.url || '');
+      const a = document.createElement('a'); a.href = ok ? e.url : '#'; a.textContent = `${e.by || ''} ${e.label ? '(' + e.label + ')' : ''}`; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      if (!ok) { a.removeAttribute('href'); a.textContent += ' [주소 확인 필요]'; }
+      ev.appendChild(a);
+    });
+    el.appendChild(ev);
+  }
+
+  const row = document.createElement('div'); row.className = 'row';
+  const bCopy = document.createElement('button'); bCopy.textContent = 'X 글 복사';
+  bCopy.onclick = async () => { await navigator.clipboard.writeText(ta.value); bCopy.textContent = '복사됨'; setTimeout(() => bCopy.textContent = 'X 글 복사', 1500); };
+  const bPrev = document.createElement('button'); bPrev.textContent = '미리 보기';
+  const bMake = document.createElement('button'); bMake.className = 'primary'; bMake.textContent = '영상 만들기 (MP4)';
+  const bImgs = document.createElement('button'); bImgs.textContent = '장 그림 내려받기';
+  const prog = document.createElement('progress'); prog.max = 1; prog.value = 0; prog.hidden = true;
+  const msg = document.createElement('span'); msg.className = 'msg';
+  row.append(bCopy, bPrev, bMake, bImgs, prog, msg); el.appendChild(row);
+
+  const pv = document.createElement('div'); pv.className = 'preview'; el.appendChild(pv);
+  let stopPreview = null;
+  const opt = () => ({ transition: $('transition').value, speed: $('speed').value });
+  const settings = () => ({ volume: Number($('vol').value), offsetSec: Number($('offset').value) });
+
+  bPrev.onclick = () => {
+    if (stopPreview) { stopPreview(); return; }
+    const pt = makePainter(layers, pages, opt());
+    pv.innerHTML = ''; pv.appendChild(pt.canvas); pv.style.display = 'block';
+    let ac = null;
+    if (music) { ac = new AudioContext(); const g = ac.createGain(); g.connect(ac.destination); playMusic(ac, music.buf, settings(), pt.tl.total, g); }
+    const t0 = performance.now(); let raf = 0;
+    const tick = () => { const t = performance.now() - t0; pt.paint(Math.min(t, pt.tl.total)); if (t < pt.tl.total) raf = requestAnimationFrame(tick); else stopPreview?.(); };
+    stopPreview = () => { cancelAnimationFrame(raf); ac?.close(); stopPreview = null; bPrev.textContent = '미리 보기'; };
+    bPrev.textContent = '미리 보기 멈춤'; tick();
+  };
+
+  bMake.onclick = async () => {
+    bMake.disabled = true; prog.hidden = false; prog.value = 0; msg.className = 'msg'; msg.textContent = '만드는 중…';
+    try {
+      const m = music ? { buf: music.buf, settings: settings() } : null;
+      const v = await makeVideo(layers, pages, opt(), m, (r, fast) => { prog.value = r; msg.textContent = fast ? `압축 중 ${Math.round(r * 100)}%` : `녹화 중 ${Math.round(r * 100)}% (이 탭을 떠나지 마세요)`; });
+      const name = `FLOP_${data.date || ''}_${b.slot ?? bi + 1}_${safeName(b.topic, 16)}.${v.ext}`;
+      download(v.blob, name);
+      msg.textContent = `${name} — ${v.seconds.toFixed(1)}초, ${(v.blob.size / 1048576).toFixed(1)}MB${music ? '' : ' (소리 없음)'}`;
+    } catch (e) { msg.className = 'msg err'; msg.textContent = e.message || String(e); }
+    finally { bMake.disabled = false; prog.hidden = true; }
+  };
+
+  bImgs.onclick = () => {
+    layers.forEach((l, i) => l.shot.toBlob(bl => download(bl, `FLOP_${data.date || ''}_${b.slot ?? bi + 1}_${i + 1}.png`), 'image/png'));
+  };
+  return el;
+}
+
+// 글꼴을 먼저 받아 두어야 카드 글자가 기본 글꼴로 그려지지 않음
+document.fonts?.load(`900 40px "Noto Sans KR"`).catch(() => {});
+document.fonts?.load(`400 40px "Noto Sans KR"`).catch(() => {});
+await document.fonts?.ready;
+if (new URLSearchParams(location.search).has('sample')) $('loadSample').click();
+</script>
+</body>
+</html>
