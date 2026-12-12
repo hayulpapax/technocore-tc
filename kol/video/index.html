@@ -208,14 +208,14 @@ function renderPage(page, idx, count, bundle, W, H, palette, imgs = []) {
   if (use?.full) {
     drawCoverImg(b, use.img, W, H);
     // 글이 읽히도록: 전체를 어둡게 + 아래로 갈수록 바탕색
-    b.fillStyle = 'rgba(0,0,0,0.38)'; b.fillRect(0, 0, W, H);
+    b.fillStyle = 'rgba(0,0,0,0.18)'; b.fillRect(0, 0, W, H);
     const v = b.createLinearGradient(0, 0, 0, H);
-    v.addColorStop(0, hexA(c0, 0.25)); v.addColorStop(0.45, hexA(c0, 0.55)); v.addColorStop(1, hexA(c0, 0.92));
+    v.addColorStop(0, hexA(c0, 0.0)); v.addColorStop(0.3, hexA(c0, 0.25)); v.addColorStop(0.6, hexA(c0, 0.62)); v.addColorStop(1, hexA(c0, 0.9));
     b.fillStyle = v; b.fillRect(0, 0, W, H);
   } else if (use) {
-    b.save(); b.globalAlpha = 0.30; b.filter = 'blur(6px) saturate(0.8)'; drawCoverImg(b, use.img, W, H); b.restore();
+    b.save(); b.globalAlpha = 0.45; b.filter = 'blur(4px) saturate(0.85)'; drawCoverImg(b, use.img, W, H); b.restore();
     const v = b.createLinearGradient(0, 0, W, H);
-    v.addColorStop(0, hexA(c0, 0.55)); v.addColorStop(1, hexA(c1, 0.70));
+    v.addColorStop(0, hexA(c0, 0.45)); v.addColorStop(1, hexA(c1, 0.62));
     b.fillStyle = v; b.fillRect(0, 0, W, H);
   } else {
     // 장식 원
