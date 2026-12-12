@@ -10,11 +10,11 @@ X(@KuingBoy)에 하루 2번 올릴 FLOP 관련 카드 영상 묶음을 준비하
 
 | 시각 | 누가 | 무엇 |
 |---|---|---|
-| 06:00 | GitHub Actions `kol-collect.yml` | @flop_labs · @CryptoHayes 자기 글(지난 30시간)을 `raw/날짜.json` 에 저장 |
+| 05:00·06:00 | GitHub Actions `kol-collect.yml` | @flop_labs · @CryptoHayes 자기 글(지난 30시간)을 `raw/날짜.json` 에 저장 (두 번 돌려 빠진 실행을 메움) |
 | 06:30 | Grok 예약 작업 | 콜러·발굴 계정 글을 `[FLOP-KOL] 날짜` 메일로 보냄 |
 | 07:10 | 클라우드 루틴 (`routine-prompt.md`) | 1번 묶음(12:30 게시용)을 만들어 flop-kol 채널에 JSON 으로 보고 (루틴은 저장소에 못 씀) |
 | 07:10 직후 | flop-kol 채널 → KOL 작업 스레드 | 받은 JSON 을 `inbox/날짜.json`·`.md`, `history.md` 에 저장 |
-| 15:00 | GitHub Actions | `raw/날짜.json` 에 오후 글 추가 |
+| 14:00·15:00 | GitHub Actions | `raw/날짜.json` 에 오후 글 추가 |
 | 16:10 | 클라우드 루틴 → flop-kol 채널 | 2번 묶음(21:00 게시용), 같은 방식으로 같은 파일에 추가 |
 | 12:30 · 21:00 | 사람 | 영상 페이지에서 MP4 를 만들어 X 에 직접 게시 |
 
@@ -22,7 +22,7 @@ X(@KuingBoy)에 하루 2번 올릴 FLOP 관련 카드 영상 묶음을 준비하
 
 | 경로 | 쓰는 쪽 | 내용 |
 |---|---|---|
-| `raw/YYYY-MM-DD.json` | Actions | 공식·관계자 계정 글 원문 (그대로 옮긴 것, 판단 없음) |
+| `raw/YYYY-MM-DD.json` | Actions | 공식·관계자 계정 글 원문 (그대로 옮긴 것, 판단 없음). `accounts` 에 계정별 읽기 성공 여부와 마지막 글 시각 |
 | `inbox/YYYY-MM-DD.json` | 루틴 결과를 flop-kol 채널이 저장 | 그날의 묶음 (영상 페이지가 읽는 형식, 아래) |
 | `inbox/YYYY-MM-DD.md` | 루틴 결과를 flop-kol 채널이 저장 | 같은 내용을 사람이 읽기 좋게 |
 | `my-notes.md` | 사람 · PC 의 FLOP 세션 | 내가 이미 쓴 글, 피할 주제, 반응 좋았던 글, 이번 주 방향 |
