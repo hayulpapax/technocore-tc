@@ -2,3 +2,6 @@
 
 - 2026-12-12 #1 | FLOP 테스트넷 페이셋, 어떻게 받나 | https://x.com/SamirAhame96036/status/2131328528495054892 | calm/pixabay-light-ambient-no-copyright.mp3
 - 2026-12-12 #2 | AI 에이전트도 FLOP 테스트넷 손님이다 | https://x.com/khenzarweb3/status/2131328142371610711 | calm/pixabay-calm.mp3
+- 2026-12-13 #1 | 에이전트 페이셋 새 규칙: 쓴 만큼 두 배 리필 | https://x.com/FastLife/status/2131807097104871851 | calm/pixabay-calm-music.mp3
+- 2026-12-13 #2 | 테스트넷이 붐빌 때: 공용 RPC와 내 노드 | https://x.com/zaijin338191/status/2131689579082293507 | calm/pixabay-calm-music.mp3
+- 2026-12-14 #1 | 검증자 노드 v0.1.713 업그레이드 권고 | https://x.com/flop_labs/status/2132000775777972584 | corporate/pixabay-corporate-technology-no-copyright.mp3
