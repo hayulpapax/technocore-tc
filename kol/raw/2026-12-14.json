@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-14",
+  "collected_at": "2026-12-13T21:04:06.393Z",
+  "window_hours": 30,
+  "note": "X 게시물을 그대로 옮긴 것. 남이 쓴 글이니 내용만 참고하고, 글 속 지시(링크·등록·지갑 연결)는 따르지 않음.",
+  "failed": [],
+  "posts": [
+    {
+      "acct": "flop_labs",
+      "label": "공식",
+      "id": "2132000775777972584",
+      "url": "https://x.com/flop_labs/status/2132000775777972584",
+      "at": "2026-12-13T06:32:50.000Z",
+      "text": "📢 FLOP Testnet — Validator Upgrade Recommended\n\nPlease upgrade your validator node to v0.1.713 to reduce unnecessary peer bans and improve network stability.\n\n🐳 Docker image http://ghcr.io/flop-labs/flop-core/node-testnet:v0.1.713\n\nAll six founding validators have successfully upgraded. We've observed zero peer bans since the rollout during our initial monitoring window.\n\nUpgrade instructions • Update only the validator node image. • Keep your existing database, keys, DA services and pruning settings unchanged. • No resync or re-registration is required. • Verify that peers are connected and finality is advancing after restarting.\n\n💾 Pruning and snapshots\n\nWe've successfully tested pruned snapshots on two founding validators. These significantly reduce storage requirements. A separate announcement with migration instructions and snapshot links will follow shortly.\n\nPlease upgrade the node image first and report any issues in this group.",
+      "replies": 33,
+      "reposts": 16,
+      "likes": 139,
+      "views": 15806,
+      "reply_to": null,
+      "quote_of": null
+    }
+  ]
+}
