@@ -9,12 +9,13 @@ name: KOL collect
 on:
   schedule:
     # Each slot runs twice an hour apart: GitHub sometimes skips a scheduled run
-    # (12-12 15:00 KST never started) or starts it ~45 min late. A second run the
-    # same day only adds what the first missed.
-    - cron: '0 20 * * *'   # 05:00 KST
-    - cron: '0 21 * * *'   # 06:00 KST
-    - cron: '0 5 * * *'    # 14:00 KST
-    - cron: '0 6 * * *'    # 15:00 KST
+    # (12-12 15:00 KST and 12-14 05:00·14:00·15:00 KST never started) or starts it
+    # late. Off-the-hour minutes, because GitHub drops most runs at :00 when busy.
+    # A second run the same day only adds what the first missed.
+    - cron: '17 20 * * *'  # 05:17 KST
+    - cron: '43 20 * * *'  # 05:43 KST
+    - cron: '17 5 * * *'   # 14:17 KST
+    - cron: '43 5 * * *'   # 14:43 KST
   workflow_dispatch:
 
 permissions:
