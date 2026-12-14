@@ -10,11 +10,11 @@ X(@KuingBoy)에 하루 2번 올릴 FLOP 관련 카드 영상 묶음을 준비하
 
 | 시각 | 누가 | 무엇 |
 |---|---|---|
-| 05:00·06:00 | GitHub Actions `kol-collect.yml` | @flop_labs · @CryptoHayes 자기 글(지난 30시간)을 `raw/날짜.json` 에 저장 (두 번 돌려 빠진 실행을 메움) |
+| 05:17·05:43 | GitHub Actions `kol-collect.yml` | @flop_labs · @CryptoHayes 자기 글(지난 30시간)을 `raw/날짜.json` 에 저장 (두 번 돌려 빠진 실행을 메움) |
 | 06:30 | Grok 예약 작업 | 콜러·발굴 계정 글을 `[FLOP-KOL] 날짜` 메일로 보냄 |
 | 07:10 | 클라우드 루틴 (`routine-prompt.md`) | 1번 묶음(12:30 게시용)을 만들어 flop-kol 채널에 JSON 으로 보고 (루틴은 저장소에 못 씀) |
 | 07:10 직후 | flop-kol 채널 → KOL 작업 스레드 | 받은 JSON 을 `inbox/날짜.json`·`.md`, `history.md` 에 저장 |
-| 14:00·15:00 | GitHub Actions | `raw/날짜.json` 에 오후 글 추가 |
+| 14:17·14:43 | GitHub Actions | `raw/날짜.json` 에 오후 글 추가 |
 | 16:10 | 클라우드 루틴 → flop-kol 채널 | 2번 묶음(21:00 게시용), 같은 방식으로 같은 파일에 추가 |
 | 12:30 · 21:00 | 사람 | 영상 페이지에서 MP4 를 만들어 X 에 직접 게시 |
 
