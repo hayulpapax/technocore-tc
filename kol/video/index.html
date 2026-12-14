@@ -43,12 +43,47 @@
   .preview canvas { max-width:100%; max-height:70vh; border-radius:8px; background:#000; }
   progress { width: 180px; }
   .note { color: var(--muted); font-size: 12px; margin-top: 24px; }
+  .cal { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:16px; }
+  .cal h2 { font-size:16px; margin:0 0 2px; }
+  .calsum { display:flex; align-items:center; gap:10px; margin:6px 0 10px; font-size:13px; color:var(--muted); }
+  .calsum .pb { flex:1; max-width:260px; height:8px; background:var(--line); border-radius:4px; overflow:hidden; }
+  .calsum .pb i { display:block; height:100%; background:var(--ok); }
+  .wk { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; margin-bottom:6px; }
+  .wk .dw { font-size:12px; color:var(--muted); padding:0 4px; }
+  .dy { background:#0b0d11; border:1px solid var(--line); border-radius:8px; padding:6px; min-width:0; }
+  .dy.today { border:2px solid var(--accent); }
+  .dy.past { opacity:.75; }
+  .dy .dt { font-weight:700; font-size:13px; display:flex; justify-content:space-between; }
+  .dy .dt em { font-style:normal; color:var(--accent); font-size:12px; }
+  .sl { border-top:1px solid var(--line); margin-top:5px; padding-top:5px; }
+  .sl .tm { font-size:12px; color:var(--muted); display:flex; justify-content:space-between; }
+  .sl .tm b { color:var(--ok); }
+  .sl button.ttl { display:block; width:100%; text-align:left; background:none; border:1px solid transparent; padding:3px 4px; font-size:13px; line-height:1.35; color:var(--text); white-space:normal; }
+  .sl button.ttl:hover { border-color:var(--accent); }
+  .sl button.ttl.none { color:var(--muted); }
+  .ck { display:flex; gap:4px; flex-wrap:wrap; margin-top:3px; }
+  .ck label { display:inline-flex; align-items:center; gap:4px; font-size:12px; border:1px solid var(--line); border-radius:14px; padding:3px 8px; cursor:pointer; color:var(--muted); }
+  .ck label:has(input:checked) { border-color:var(--ok); color:var(--ok); font-weight:700; }
+  .ck input { margin:0; accent-color:var(--ok); }
+  .bk { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:6px; }
+  .bk .nt { font-size:12px; color:var(--warn); padding:0 4px; }
+  .bundle.hl { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  @media (max-width: 760px) { .wk { grid-template-columns:minmax(0,1fr); } .wk .dw { display:none; } }
 </style>
 </head>
 <body>
 <main>
   <h1>FLOP KOL 카드 영상</h1>
   <p class="sub">하루 묶음을 불러와 카드 영상(MP4)을 만들고, X 글을 복사해 직접 올립니다.</p>
+
+  <section class="cal" id="cal">
+    <h2>게시 달력</h2>
+    <div class="meta">칸의 제목을 누르면 그 묶음을 아래에 불러옵니다. 올렸으면 글·영상을 체크하세요 (체크는 이 브라우저에 저장).</div>
+    <div class="calsum"><span id="calCnt"></span><span class="pb"><i id="calBar"></i></span></div>
+    <div id="calGrid"></div>
+    <h2 style="margin-top:12px">아직 안 올린 묶음</h2>
+    <div class="bk" id="calBack"></div>
+  </section>
 
   <div class="bar">
     <label>날짜 <input type="date" id="date"></label>
@@ -491,6 +526,105 @@ $('file').addEventListener('change', async (e) => {
   e.target.value = '';
 });
 
+
+// ---------- 게시 달력 ----------
+const CAL_KEY = 'flop-kol-posted';
+let calDone = {}; try { calDone = JSON.parse(localStorage.getItem(CAL_KEY) || '{}') || {}; } catch { calDone = {}; }
+let sched = null, calTopics = {};
+const DOWS = ['월', '화', '수', '목', '금', '토', '일'];
+const addDays = (s, n) => { const [y, m, d] = s.split('-').map(Number); const t = new Date(Date.UTC(y, m - 1, d + n)); return t.toISOString().slice(0, 10); };
+const dowOf = (s) => { const [y, m, d] = s.split('-').map(Number); return (new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7; };
+function ckBox(key, lab) {
+  const l = document.createElement('label'); const i = document.createElement('input'); i.type = 'checkbox'; i.checked = !!calDone[key];
+  i.onchange = () => { if (i.checked) calDone[key] = Date.now(); else delete calDone[key]; try { localStorage.setItem(CAL_KEY, JSON.stringify(calDone)); } catch {} renderCal(); };
+  l.append(i, lab); return l;
+}
+async function openBundle(date, slot) {
+  $('date').value = date;
+  await loadUrl(RAW(`kol/inbox/${date}.json`), date);
+  const sec = document.querySelector(`#bundles .bundle[data-slot="${slot}"]`);
+  document.querySelectorAll('#bundles .bundle.hl').forEach(e => e.classList.remove('hl'));
+  if (sec) { sec.classList.add('hl'); sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  else setLoadMsg(`${date}: #${slot} 묶음이 아직 없습니다`, true);
+}
+function slotEl(date, time) {
+  const key = `${date}|${time}`, p = sched?.plan?.[key];
+  const ref = p ? { date: p.date, slot: p.slot } : { date, slot: time === '12:30' ? 1 : 2 };
+  const title = p?.title || calTopics[`${ref.date}|${ref.slot}`] || '';
+  const div = document.createElement('div'); div.className = 'sl';
+  const tm = document.createElement('div'); tm.className = 'tm';
+  const tb = document.createElement('span'); tb.textContent = time; tm.appendChild(tb);
+  if (calDone[key + '|글'] && calDone[key + '|영상']) { const b = document.createElement('b'); b.textContent = '올림'; tm.appendChild(b); }
+  div.appendChild(tm);
+  const btn = document.createElement('button'); btn.className = 'ttl' + (title ? '' : ' none');
+  btn.textContent = title || (time === '12:30' ? '07:10 루틴 묶음' : '16:10 루틴 묶음');
+  btn.title = `${ref.date} #${ref.slot} 불러오기`;
+  btn.onclick = () => openBundle(ref.date, ref.slot);
+  div.appendChild(btn);
+  const ck = document.createElement('div'); ck.className = 'ck'; ck.append(ckBox(key + '|글', '글'), ckBox(key + '|영상', '영상'));
+  div.appendChild(ck);
+  return div;
+}
+function renderCal() {
+  if (!sched) return;
+  const today = todayKst(), start = sched.start, n = sched.days || 14;
+  const grid = $('calGrid'); grid.innerHTML = '';
+  const head = document.createElement('div'); head.className = 'wk';
+  DOWS.forEach(d => { const e = document.createElement('div'); e.className = 'dw'; e.textContent = d; head.appendChild(e); });
+  grid.appendChild(head);
+  const first = addDays(start, -dowOf(start));
+  let posted = 0;
+  for (let w = 0; ; w++) {
+    const row = document.createElement('div'); row.className = 'wk'; let any = false;
+    for (let i = 0; i < 7; i++) {
+      const date = addDays(first, w * 7 + i);
+      const inRange = date >= start && date < addDays(start, n);
+      const dy = document.createElement('div'); dy.className = 'dy' + (date === today ? ' today' : date < today ? ' past' : '');
+      if (!inRange) { dy.style.visibility = 'hidden'; row.appendChild(dy); continue; }
+      any = true;
+      const dt = document.createElement('div'); dt.className = 'dt';
+      dt.textContent = `${+date.slice(5, 7)}/${+date.slice(8)} ${DOWS[i]}`;
+      if (date === today) { const em = document.createElement('em'); em.textContent = '오늘'; dt.appendChild(em); }
+      dy.appendChild(dt);
+      for (const t of ['12:30', '21:00']) { dy.appendChild(slotEl(date, t)); if (calDone[`${date}|${t}|글`]) posted++; }
+      row.appendChild(dy);
+    }
+    if (!any && w > 0) break;
+    grid.appendChild(row);
+    if (w > 10) break;
+  }
+  $('calCnt').textContent = `글 올림 ${posted} / ${n * 2}칸`;
+  $('calBar').style.width = (posted / (n * 2) * 100) + '%';
+  const bk = $('calBack'); bk.innerHTML = '';
+  for (const b of sched.backlog || []) {
+    const key = `back|${b.date}|${b.slot}`;
+    const d = document.createElement('div'); d.className = 'dy';
+    const btn = document.createElement('button'); btn.className = 'ttl'; btn.textContent = b.title || `${b.date} #${b.slot}`;
+    btn.onclick = () => openBundle(b.date, b.slot);
+    const sl = document.createElement('div'); sl.className = 'sl'; sl.style.borderTop = '0';
+    const tm = document.createElement('div'); tm.className = 'tm'; tm.textContent = `${b.date} #${b.slot}`;
+    sl.append(tm, btn);
+    if (b.note) { const nt = document.createElement('div'); nt.className = 'nt'; nt.textContent = b.note; sl.appendChild(nt); }
+    const ck = document.createElement('div'); ck.className = 'ck'; ck.append(ckBox(key + '|글', '글'), ckBox(key + '|영상', '영상'));
+    sl.appendChild(ck); d.appendChild(sl); bk.appendChild(d);
+  }
+}
+async function loadCal() {
+  try {
+    const r = await fetch(RAW('kol/schedule.json'), { cache: 'no-store' });
+    sched = r.ok ? await r.json() : { start: todayKst(), days: 14, plan: {}, backlog: [] };
+  } catch { sched = { start: todayKst(), days: 14, plan: {}, backlog: [] }; }
+  renderCal();
+  const today = todayKst(), dates = [];
+  for (let i = 0; i < (sched.days || 14); i++) { const d = addDays(sched.start, i); if (d <= addDays(today, 1)) dates.push(d); }
+  await Promise.all(dates.map(async d => {
+    try { const r = await fetch(RAW(`kol/inbox/${d}.json`), { cache: 'no-store' }); if (!r.ok) return;
+      const j = await r.json(); (j.bundles || []).forEach((b, i) => { calTopics[`${d}|${b.slot ?? i + 1}`] = String(b.topic || ''); }); } catch {}
+  }));
+  renderCal();
+}
+loadCal();
+
 const safeName = (s, n) => String(s || '').replace(/[\\/:*?"<>|\s·.,]+/g, '').slice(0, n);
 
 async function show(data, label) {
@@ -502,7 +636,7 @@ async function show(data, label) {
 }
 
 async function bundleCard(data, b, bi) {
-  const el = document.createElement('section'); el.className = 'bundle';
+  const el = document.createElement('section'); el.className = 'bundle'; el.dataset.slot = String(b.slot ?? bi + 1);
   const pages = (b.pages || []).filter(p => p && (p.title || p.body));
   const [W, H] = SIZES[b.aspect] || SIZES['4:5'];
   const palette = PALETTES[(b.slot ?? bi) % PALETTES.length];
