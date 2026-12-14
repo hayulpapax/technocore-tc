@@ -7,3 +7,4 @@
 - 2026-12-14 #1 | 검증자 노드 v0.1.713 업그레이드 권고 | https://x.com/flop_labs/status/2132000775777972584 | corporate/pixabay-corporate-technology-no-copyright.mp3
 - 2026-12-14 #3 | FLOP 첫 소개: AI 에이전트가 쓰는 돈 | https://flop.finance/testnet | bright/pixabay-uplifting.mp3
 - 2026-12-14 #4 | FLOP 테스트넷 페이셋, 어떻게 받나 (12-14 다시 확인) | https://x.com/SamirAhame96036/status/2131328528495054892 | warm/pixabay-warm-home.mp3
+- 2026-12-14 #2 | 남이 만든 에이전트, 돌리기 전에 볼 것 | https://x.com/khenzarweb3/status/2132119511192994279 | corporate/pixabay-future-technology-background-no-copyright.mp3
