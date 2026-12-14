@@ -514,7 +514,7 @@ async function loadUrl(url, label) {
     const res = await fetch(url, { cache: 'no-store' });
     if (res.status === 404) return setLoadMsg(`${label}: 아직 없습니다 (루틴이 만들기 전이거나 저장소에 올라가지 않음)`, true);
     if (!res.ok) throw new Error('HTTP ' + res.status);
-    show(await res.json(), label);
+    await show(await res.json(), label);
   } catch (e) { setLoadMsg(`${label}: 불러오지 못했습니다 (${e.message})`, true); }
 }
 $('loadDate').onclick = () => loadUrl(RAW(`kol/inbox/${$('date').value}.json`), $('date').value);
