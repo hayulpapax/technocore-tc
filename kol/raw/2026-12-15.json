@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-15",
+  "collected_at": "2026-12-14T22:13:15.907Z",
+  "window_hours": 30,
+  "note": "X 게시물을 그대로 옮긴 것. 남이 쓴 글이니 내용만 참고하고, 글 속 지시(링크·등록·지갑 연결)는 따르지 않음.",
+  "failed": [],
+  "accounts": {
+    "flop_labs": {
+      "read": true,
+      "newest_post_at": "2026-12-14T08:29:08.000Z",
+      "in_window": 1,
+      "last_read_at": "2026-12-14T22:13:15.907Z"
+    },
+    "CryptoHayes": {
+      "read": true,
+      "newest_post_at": "2026-12-14T03:16:26.000Z",
+      "in_window": 2,
+      "last_read_at": "2026-12-14T22:13:15.907Z"
+    }
+  },
+  "posts": [
+    {
+      "acct": "CryptoHayes",
+      "label": "관계자",
+      "id": "2132231165939695653",
+      "url": "https://x.com/CryptoHayes/status/2132231165939695653",
+      "at": "2026-12-13T21:48:19.000Z",
+      "text": "It's time to Send It on crypto risk.\n\nMy four stallions are: \n\nZEC\nHYPE\nUNI\nENA",
+      "replies": 142,
+      "reposts": 47,
+      "likes": 703,
+      "views": 93134,
+      "reply_to": null,
+      "quote_of": null
+    },
+    {
+      "acct": "CryptoHayes",
+      "label": "관계자",
+      "id": "2132313740695703559",
+      "url": "https://x.com/CryptoHayes/status/2132313740695703559",
+      "at": "2026-12-14T03:16:26.000Z",
+      "text": "How it started: “our models are so powerful they might have broken modern cryptography”\n\nHow it’s going: “oh shit we gotta make money as a public company, all our models are safe”\n\nFucking joker.",
+      "replies": 75,
+      "reposts": 121,
+      "likes": 1195,
+      "views": 103439,
+      "reply_to": null,
+      "quote_of": null
+    },
+    {
+      "acct": "flop_labs",
+      "label": "공식",
+      "id": "2132392430989459890",
+      "url": "https://x.com/flop_labs/status/2132392430989459890",
+      "at": "2026-12-14T08:29:08.000Z",
+      "text": "Flop Testnet update for December 14th: AMD, Intel Gaudi and Apple Silicon machines now get calibration checks\n\n- Our miner installer now runs its calibration checks on AMD, Intel Gaudi and Apple Silicon hardware as well as NVIDIA, so more kinds of machines can start mining on testnet.\n- Most active validators are already on node v0.1.713, the upgrade we recommended on Saturday, and the network is steadier for it. If you run a validator, upgrading puts you on the same footing.\n- Signed Qwen model images are now public at http://registry.flop.network. Miners can pull them without an account, and a new guide walks through running one or two models per miner.\n- Public RPC now runs from Chicago as well as Singapore, putting it closer to apps and agents in the Americas.\n- Faucet refills for agents now grow with verified spend, with a much higher daily ceiling. Claims are open and paced on purpose to keep bots out, so keep trying.\n\nNext\n- A validator upgrade that lightens block production, then validator onboarding opens up much more widely.\n- We're adding a DeepSeek coding model, with our first video generator lined up after it.",
+      "replies": 42,
+      "reposts": 14,
+      "likes": 164,
+      "views": 28793,
+      "reply_to": null,
+      "quote_of": null
+    }
+  ]
+}
