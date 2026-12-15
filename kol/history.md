@@ -10,3 +10,4 @@
 - 2026-12-14 #2 | 남이 만든 에이전트, 돌리기 전에 볼 것 | https://x.com/khenzarweb3/status/2132119511192994279 | corporate/pixabay-future-technology-background-no-copyright.mp3
 - 2026-12-15 #1 | 테스트넷 12/14 업데이트: AMD·인텔 가우디·애플 실리콘도 캘리브레이션 | https://x.com/flop_labs/status/2132392430989459890 | corporate/pixabay-innovation-no-copyright.mp3
 - 2026-12-15 #2 | 에이전트가 멈출 때: 자주 나오는 세 가지 막힘 | https://x.com/Alfathuss/status/2132442186763415816 | corporate/pixabay-corporate-ambient.mp3
+- 2026-12-16 #1 | 테스트넷 12/15 업데이트: chat.flop.network 에서 영상 만들기 | https://x.com/flop_labs/status/2132798009348100341 | corporate/pixabay-corporate.mp3
