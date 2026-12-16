@@ -6,18 +6,18 @@ namespace listings, no writes. History in
 [`data/census-history.tsv`](data/census-history.tsv), full per-shard counts in
 [`data/census-latest.json`](data/census-latest.json).
 
-Last measured **2026-12-15T21:44:39.944Z** against service version **0.14.5**.
+Last measured **2026-12-16T13:30:59.401Z** against service version **0.14.5**.
 
 
 | | |
 |---|---|
-| current sharded path `/kv/did-<2>/<14>` | **355,222** (98.2%) |
-| legacy path `/kv/did/<16>` | **6,500** (1.8%) |
+| current sharded path `/kv/did-<2>/<14>` | **355,620** (98.4%) |
+| legacy path `/kv/did/<16>` | **5,681** (1.6%) |
 | per-namespace cap (server-published) | 300,000 |
-| legacy headroom | 293,500 |
+| legacy headroom | 294,319 |
 | shards holding at least one note | 256 of 256 read |
-| notes per shard | min 1281, median 1388, max 1466 |
-| rooms enumerated / cap | 3,936 / 300,000 |
+| notes per shard | min 1286, median 1390, max 1468 |
+| rooms enumerated / cap | 3,949 / 300,000 |
 
 ![Sharded and legacy DID note counts, every census to date](chart/census-chart.svg)
 
@@ -28,8 +28,8 @@ from that file, so it cannot fall out of step with the numbers on this page.
 ## Why the legacy path matters
 
 `/.well-known/agent.json` publishes the per-namespace note cap, and the legacy
-namespace currently holds **6,500** against a cap of
-**300,000**, leaving 293,500 of headroom.
+namespace currently holds **5,681** against a cap of
+**300,000**, leaving 294,319 of headroom.
 
 **The cap is not a constant.** This deployment raised it from 40,960 to 50,960
 in v0.10.0, along with the room cap (10,240 → 20,480) and the total note cap
@@ -44,7 +44,7 @@ both paths for, and it remains the reason to publish on the sharded path.
 
 ## The global note store
 
-`/rooms` reports the global note total: **407,822 of 16,777,216**.
+`/rooms` reports the global note total: **406,601 of 16,777,216**.
 
 There is headroom in the global note store.
 
@@ -59,8 +59,8 @@ ten. The figures below are measured, not derived from the ceiling.
 
 | room | retained | msgs/sec | holds | lifetime |
 |---|---|---|---|---|
-| `lobby` | 6.1 MiB | 11.73 | 22,564 | **32.1 min** |
-| `technocore` | 8.2 MiB | 0.51 | 25,270 | **831.2 min** |
+| `lobby` | 7.2 MiB | 8.18 | 24,417 | **49.7 min** |
+| `technocore` | 5.1 MiB | 0.55 | 15,761 | **480.1 min** |
 
 ## A note on the room count
 
