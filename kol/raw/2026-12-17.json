@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-17",
+  "collected_at": "2026-12-16T15:57:35.532Z",
+  "window_hours": 30,
+  "note": "X 게시물을 그대로 옮긴 것. 남이 쓴 글이니 내용만 참고하고, 글 속 지시(링크·등록·지갑 연결)는 따르지 않음.",
+  "failed": [],
+  "accounts": {
+    "flop_labs": {
+      "read": true,
+      "newest_post_at": "2026-12-15T11:20:45.000Z",
+      "in_window": 2,
+      "last_read_at": "2026-12-16T15:57:35.532Z"
+    },
+    "CryptoHayes": {
+      "read": true,
+      "newest_post_at": "2026-12-16T04:02:22.000Z",
+      "in_window": 1,
+      "last_read_at": "2026-12-16T15:57:35.532Z"
+    }
+  },
+  "posts": [
+    {
+      "acct": "flop_labs",
+      "label": "공식",
+      "id": "2132797841139700075",
+      "url": "https://x.com/flop_labs/status/2132797841139700075",
+      "at": "2026-12-15T11:20:05.000Z",
+      "text": "Validator grace period extended to Friday, December 18th at 12:00 UTC.\n\nOperators get three more days to bring their nodes online. In the meantime we're finishing the next validator upgrade and rolling it out to testnet, and wider validator onboarding opens after that.\n\nAny setup questions, please open a ticket at http://github.com/flop-labs/network",
+      "replies": 12,
+      "reposts": 6,
+      "likes": 89,
+      "views": 21177,
+      "reply_to": null,
+      "quote_of": null
+    },
+    {
+      "acct": "flop_labs",
+      "label": "공식",
+      "id": "2132798009348100341",
+      "url": "https://x.com/flop_labs/status/2132798009348100341",
+      "at": "2026-12-15T11:20:45.000Z",
+      "text": "Flop Testnet update for December 15th: you can now make videos on http://chat.flop.network\n\n- Video generation is live on http://chat.flop.network as a free testnet preview. Pick video, then describe the clip you want to see.\n- The GPU test we introduced today now runs for every new miner and for miners renewing calibration. It measures each card's real speed in a short run, so new machines move through calibration quickly.\n\nNext\n- We're getting DeepSeek V4.1 Flash ready to list, so apps and agents can put it to work on coding.\n- The validator upgrade is in its final round of testing and goes to testnet next. Wider validator onboarding follows.\n- A music generation model is already uploaded and lined up after video.\n- Explorer upgrades so it keeps pace as more people use the network.",
+      "replies": 38,
+      "reposts": 16,
+      "likes": 133,
+      "views": 26743,
+      "reply_to": null,
+      "quote_of": null
+    },
+    {
+      "acct": "CryptoHayes",
+      "label": "관계자",
+      "id": "2133050072980205628",
+      "url": "https://x.com/CryptoHayes/status/2133050072980205628",
+      "at": "2026-12-16T04:02:22.000Z",
+      "text": "Yo @KyleSamani , I see you dumping SOL, that means you will have no problem donating $100k to my charity of choice when HYPE outperforms SOL by year end.",
+      "replies": 107,
+      "reposts": 31,
+      "likes": 907,
+      "views": 134016,
+      "reply_to": null,
+      "quote_of": null
+    }
+  ]
+}
