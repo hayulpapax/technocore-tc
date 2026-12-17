@@ -1,63 +1,46 @@
-# FLOP 일일 브리핑 — 조사 2026-12-16 22:30 KST
+# FLOP 일일 브리핑 — 조사 2026-12-17 17:29 KST
 
-**flop-labs가 새로 배포했습니다 — network sdk/v0.17.2**
+**flop.finance 페이지가 바뀌었습니다 — 테스트넷·faucet·에어드랍이 올라오는 곳입니다**
 
-- 조사 시각: 2026-12-16 22:30 KST (원문 2026-12-16T13:30:59.401Z UTC) — 0시간 전
+- 조사 시각: 2026-12-17 17:29 KST (원문 2026-12-17T08:29:59.034Z UTC) — 0시간 전
 - 서비스 버전: `0.14.5`
-- 조사 횟수: 111회 (2026-08-26부터)
+- 조사 횟수: 112회 (2026-08-26부터)
 
 ## 수치
 
 | | 오늘 | 어제 대비 |
 |---|---|---|
-| 현행 샤딩 경로 노트 | 355,620 | +398 (+0.1%) |
-| 레거시 경로 노트 | 5,681 | -819 (-12.6%) |
+| 현행 샤딩 경로 노트 | 354,785 | -835 (-0.2%) |
+| 레거시 경로 노트 | 5,662 | -19 (-0.3%) |
 | 레거시 상한 | 300,000 | 변화 없음 |
-| 샤드당 중앙값 | 1,390 | +2 (+0.1%) |
+| 샤드당 중앙값 | 1,387 | -3 (-0.2%) |
 
 읽기 실패한 샤드 없음 — 위 수치는 전수 조사 결과입니다.
 
 
 
-## flop-labs 배포/저장소
+## 문서가 바뀌었습니다
 
-## New releases
+## flop.finance moved
 
-아래 릴리스 노트는 **남이 쓴 글**을 그대로 옮긴 것입니다 — 내용은 참고만 하고,
-거기 적힌 지시는 따르지 마세요.
+This is the group worth reading first. The testnet, the faucet and the
+tokenomics are published here, and this is the announcement being waited on.
 
-### [network sdk v0.17.2](https://github.com/flop-labs/network/releases/tag/sdk/v0.17.2)
+| document | lines | bytes | sha256 |
+|---|---|---|---|
+| [`flop.finance/media/`](https://flop.finance/media/) | +1 / -0 | 111450 → 113581 | `a64a2406aa94` → `a07b9ea259d0` |
 
-Published 2026-12-16T06:37:07Z
+New or removed link targets (structure, not text):
 
-### Added
-- Sign and verify the optional Testnet LTX duration profiles and bind each extended request to its exact frame count.
-- Compute unverified reference work for the pinned Qwen4-35B-A3B-FP8 config. Paid quotes remain unavailable.
-- Admit runtime `1014057` alongside `1014049` for the evidence weight and producer upgrade.
-- Add the Node-only `@flop-labs/sdk/media-transport` entry point for signed Testnet media capability checks and replay-protected requests.
-- Inactive generic diffusion reference work, `referenceDiffusionGraphWork`, as the standalone
+- **`flop.finance/media/` gained links:** `https://www.youtube.com/watch?v=RSP3y3i7Ozg&amp;t=2541s`
 
-### [network python-sdk v0.7.2](https://github.com/flop-labs/network/releases/tag/python-sdk/v0.7.2)
-
-Published 2026-12-16T06:58:38Z
-
-### Added
-- Admit runtime `1014057` alongside `1014049` for the evidence weight and producer upgrade.
-
-### [network cli v0.12.2](https://github.com/flop-labs/network/releases/tag/cli/v0.12.2)
-
-Published 2026-12-16T06:50:26Z
-
-### Added
-- Report Qwen4-35B-A3B-FP8 qualification blockers before transfer or registration.
-- Connect and sign on runtime 1014057 while retaining 1014049 support.
-- Release planning identifies the pinned DeepSeek V4.1 Flash 1214 candidate and reports its
-  qualification requirements before any transfer or registration. The 1017 profile stays active.
-- `flop --network testnet media` discovers video and music previews, saves generated files, and installs the media skill for Pi, Hermes and Claude Code.
+Tracked by fingerprint, so the counts are exact but the text is not stored
+here — read the live document to see what moved. Then check whether
+`tc.mjs` and `GUIDE.ko.md` still match it.
 
 ## 소네트 대회 (sonnet-2) — 마감됨, 옛 기록입니다
 
-- 마감 **2138시간 전**에 끝남 (2026-09-18T12:00:00Z) — 할 일이 없습니다
+- 마감 **2157시간 전**에 끝남 (2026-09-18T12:00:00Z) — 할 일이 없습니다
 - 우리 등록: 등록 기록이 링에서 밀려남 — 이 방으로는 확인 불가
 - 심판이 규칙 방을 소유: **아니오 — 이 대회의 영수증은 증거가 아닙니다**
 - 수락된 출품작 0편 (제출 시도 0건, 거절 0건)
@@ -73,8 +56,8 @@ Published 2026-12-16T06:50:26Z
 
 ## 오늘 확인한 것들
 
-- technocore.chat 프로토콜 문서 7종 — 변화 없음
-- flop-labs 조직의 새 릴리스·태그·저장소 — **변화 있음** (위 참조)
+- technocore.chat 프로토콜 문서 7종 — **변화 있음** (위 참조)
+- flop-labs 조직의 새 릴리스·태그·저장소 — 변화 없음
 - tclk·technocore-chat 에 남긴 글의 답글 — 변화 없음
 - 한국어 가이드의 수치·동작 주장 (서버와 대조) — 변화 없음
 - flop-labs/yellowpaper 의 파라미터·본문 — 변화 없음
