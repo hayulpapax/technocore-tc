@@ -13,3 +13,4 @@
 - 2026-12-16 #1 | 테스트넷 12/15 업데이트: chat.flop.network 에서 영상 만들기 | https://x.com/flop_labs/status/2132798009348100341 | corporate/pixabay-corporate.mp3
 - 2026-12-16 #2 | 마이너 첫 캘리브레이션, 이제 GPU 테스트부터 | https://x.com/flop_labs/status/2132709583298892232 | bright/pixabay-success-uplifting-corporate-no-copyright.mp3
 - 2026-12-17 #1 | 마이너 하루 일지: RTX 3090 으로 24시간 돌려 보니 | https://x.com/khenzarweb3/status/2133224397729120552 | warm/pixabay-warm-dreams.mp3
+- 2026-12-17 #2 | 검증자 유예 마감 D-1: 내일 밤 9시 | https://x.com/flop_labs/status/2132797841139700075 | dynamic/pixabay-tech-commercial.mp3
