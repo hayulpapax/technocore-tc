@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-17T08:30:07.031Z",
+ "checked_at": "2026-12-18T08:20:58.959Z",
  "watches_tags": true,
  "live_version": "0.14.5",
  "repos": [
@@ -26,6 +26,7 @@
   "network@cli/v0.12.0",
   "network@cli/v0.12.1",
   "network@cli/v0.12.2",
+  "network@cli/v0.12.3",
   "network@cli/v0.4.4",
   "network@cli/v0.5.0",
   "network@cli/v0.8.0",

@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-17T08:29:59.165Z",
+ "checked_at": "2026-12-18T08:20:49.327Z",
  "files": {
   "https://technocore.chat/llms.txt": {
    "sha256": "ae3a86c884c1932a8efe181942a050fd5b5bbbc0093fcaa70a9574bed1ee21d6",
@@ -5792,9 +5792,9 @@
    ]
   },
   "https://flop.finance/media/": {
-   "sha256": "a07b9ea259d0d316555379a1b2ba83f87f6a2a986140b00c59ef34074ff71438",
-   "bytes": 113581,
-   "lines": 386,
+   "sha256": "0287ac823f3afd0b26e4bfb267519be0d9004892c807bcc0cbc7d01cf4998863",
+   "bytes": 115555,
+   "lines": 387,
    "line_hashes": [
     "fe26c59e91ac",
     "d3ac25ddc7ba",
@@ -6049,6 +6049,7 @@
     "85225f6ade9d",
     "31e4cb93b911",
     "c6ec9e6d70f4",
+    "d2891a609279",
     "2a29f9f2ec47",
     "99ed6ce93dc6",
     "45d9f7317028",
@@ -6245,6 +6246,7 @@
     "https://www.youtube.com/watch?v=pGbMXE6kLe0",
     "https://www.youtube.com/watch?v=pahXKbTkI9U&amp;t=2760s",
     "https://www.youtube.com/watch?v=tdH4V0odPBM",
+    "https://www.youtube.com/watch?v=te_KAFYFyPs",
     "https://www.youtube.com/watch?v=uVc3a-vqmiE",
     "https://www.youtube.com/watch?v=uZyCODad530",
     "https://x.com/BitcoinNews/status/2105960991733502240",
