@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-21T08:59:44.624Z",
+ "checked_at": "2026-12-22T08:58:50.861Z",
  "watches_tags": true,
  "live_version": "0.14.5",
  "repos": [
@@ -28,6 +28,7 @@
   "network@cli/v0.12.2",
   "network@cli/v0.12.3",
   "network@cli/v0.12.4",
+  "network@cli/v0.13.0",
   "network@cli/v0.4.4",
   "network@cli/v0.5.0",
   "network@cli/v0.8.0",
@@ -74,6 +75,7 @@
   "network@python-sdk/v0.7.0",
   "network@python-sdk/v0.7.1",
   "network@python-sdk/v0.7.2",
+  "network@python-sdk/v0.8.0",
   "network@sdk/v0.10.0",
   "network@sdk/v0.11.0",
   "network@sdk/v0.12.0",
@@ -89,6 +91,7 @@
   "network@sdk/v0.17.0",
   "network@sdk/v0.17.1",
   "network@sdk/v0.17.2",
+  "network@sdk/v0.18.0",
   "network@sdk/v0.5.2",
   "network@sdk/v0.6.0",
   "network@sdk/v0.7.0",
