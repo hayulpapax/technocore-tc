@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-22T08:58:41.276Z",
+ "checked_at": "2026-12-23T08:50:44.421Z",
  "files": {
   "https://technocore.chat/llms.txt": {
    "sha256": "ae3a86c884c1932a8efe181942a050fd5b5bbbc0093fcaa70a9574bed1ee21d6",
@@ -5792,9 +5792,9 @@
    ]
   },
   "https://flop.finance/media/": {
-   "sha256": "beb7df9a13f8ab1b9553def250e74cc3b76a03147367d8cebfb9508db442a908",
-   "bytes": 117728,
-   "lines": 388,
+   "sha256": "fee74e2e0c6525a1f392400b51f542e6b5a188184ff945ab531b56456019c1ed",
+   "bytes": 120038,
+   "lines": 389,
    "line_hashes": [
     "fe26c59e91ac",
     "d3ac25ddc7ba",
@@ -6051,6 +6051,7 @@
     "c6ec9e6d70f4",
     "d2891a609279",
     "0571b8b9b0bb",
+    "e28de2aac2a1",
     "2a29f9f2ec47",
     "99ed6ce93dc6",
     "45d9f7317028",
@@ -6213,6 +6214,7 @@
     "https://www.tokenpost.kr/news/cryptocurrency/419167",
     "https://www.youtube.com/watch?v=0n184ncBQss&amp;t=55s",
     "https://www.youtube.com/watch?v=1bhZgyNVHjY",
+    "https://www.youtube.com/watch?v=1i5VwtjfhUk",
     "https://www.youtube.com/watch?v=3MV60rdufUA",
     "https://www.youtube.com/watch?v=3teCJO-xyqo&amp;t=3060s",
     "https://www.youtube.com/watch?v=4R4UETmE7qE&amp;t=582s",
