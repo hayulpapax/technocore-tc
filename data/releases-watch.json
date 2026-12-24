@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-23T08:50:53.731Z",
+ "checked_at": "2026-12-24T08:55:33.026Z",
  "watches_tags": true,
  "live_version": "0.14.5",
  "repos": [
@@ -92,6 +92,7 @@
   "network@sdk/v0.17.1",
   "network@sdk/v0.17.2",
   "network@sdk/v0.18.0",
+  "network@sdk/v0.19.0",
   "network@sdk/v0.5.2",
   "network@sdk/v0.6.0",
   "network@sdk/v0.7.0",
