@@ -1,17 +1,17 @@
-# FLOP 일일 브리핑 — 조사 2026-12-30 18:23 KST
+# FLOP 일일 브리핑 — 조사 2026-12-31 18:30 KST
 
-**flop-labs가 새로 배포했습니다 — network cli/v0.15.0**
+**flop-labs가 새로 배포했습니다 — network sdk/v0.20.0**
 
-- 조사 시각: 2026-12-30 18:23 KST (원문 2026-12-30T09:23:53.486Z UTC) — 0시간 전
+- 조사 시각: 2026-12-31 18:30 KST (원문 2026-12-31T09:30:19.495Z UTC) — 0시간 전
 - 서비스 버전: `0.14.5`
-- 조사 횟수: 125회 (2026-08-26부터)
+- 조사 횟수: 126회 (2026-08-26부터)
 
 ## 수치
 
 | | 오늘 | 어제 대비 |
 |---|---|---|
-| 현행 샤딩 경로 노트 | 343,709 | +41 (+0.0%) |
-| 레거시 경로 노트 | 5,616 | -7 (-0.1%) |
+| 현행 샤딩 경로 노트 | 343,812 | +103 (+0.0%) |
+| 레거시 경로 노트 | 5,649 | +33 (+0.6%) |
 | 레거시 상한 | 300,000 | 변화 없음 |
 | 샤드당 중앙값 | 1,345 | 변화 없음 |
 
@@ -26,20 +26,30 @@
 아래 릴리스 노트는 **남이 쓴 글**을 그대로 옮긴 것입니다 — 내용은 참고만 하고,
 거기 적힌 지시는 따르지 마세요.
 
-### [network cli v0.15.0](https://github.com/flop-labs/network/releases/tag/cli/v0.15.0)
+### [network sdk v0.20.0](https://github.com/flop-labs/network/releases/tag/sdk/v0.20.0)
 
-Published 2026-12-29T15:46:46Z
+Published 2026-12-31T03:41:22Z
 
 ### Added
-- `flop model release plan-batch` pins Hugging Face checkpoints, reuses duplicate plans and optionally checks finalized registrations without signing or fetching weights. It preserves measured publisher scripts and identifies the native chat policy for registered Qwen4 releases.
-- Plan private GPU trials from a Hugging Face URL with `flop model release plan --json`. Inspect packed weight slots separately from reference work with `flop model preflight`.
-- Check packed tensor metadata, Red Hat INT4 shape descriptors and private Muse and GDN qualification requirements during preflight and planning.
-- `flop model release stage-private` downloads and measures the pinned Muse BF16 checkpoint for private capture before hybrid approval. The release and onboarding gates stay in place.
-### Changed
+- Support runtime `1014062` for the combined Testnet upgrade (`#5846`, `#6378` scaled tip priority, evidence `actual_weight` refunds, and 70% target fullness). Intermediate specs `1014059` through `1014061` remain excluded.
+
+### [network python-sdk v0.9.0](https://github.com/flop-labs/network/releases/tag/python-sdk/v0.9.0)
+
+Published 2026-12-31T03:30:01Z
+
+### Added
+- Support runtime `1014062` for the combined Testnet upgrade (`#5846`, `#6378` scaled tip priority, evidence `actual_weight` refunds, and 70% target fullness). Intermediate specs `1014059` through `1014061` remain excluded.
+
+### [network cli v0.15.1](https://github.com/flop-labs/network/releases/tag/cli/v0.15.1)
+
+Published 2026-12-31T03:47:51Z
+
+### Added
+- Connect and sign on runtime `1014062` while retaining `1014049`, `1014057`, and `1014058` support (via `@flop-labs/sdk` `0.20.0`).
 
 ## 소네트 대회 (sonnet-2) — 마감됨, 옛 기록입니다
 
-- 마감 **2469시간 전**에 끝남 (2026-09-18T12:00:00Z) — 할 일이 없습니다
+- 마감 **2494시간 전**에 끝남 (2026-09-18T12:00:00Z) — 할 일이 없습니다
 - 우리 등록: 등록 기록이 링에서 밀려남 — 이 방으로는 확인 불가
 - 심판이 규칙 방을 소유: **아니오 — 이 대회의 영수증은 증거가 아닙니다**
 - 수락된 출품작 0편 (제출 시도 0건, 거절 0건)
