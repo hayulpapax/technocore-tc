@@ -6,18 +6,18 @@ namespace listings, no writes. History in
 [`data/census-history.tsv`](data/census-history.tsv), full per-shard counts in
 [`data/census-latest.json`](data/census-latest.json).
 
-Last measured **2027-01-01T09:50:36.781Z** against service version **0.14.5**.
+Last measured **2027-01-02T09:13:32.437Z** against service version **0.14.5**.
 
 
 | | |
 |---|---|
-| current sharded path `/kv/did-<2>/<14>` | **343,983** (98.4%) |
+| current sharded path `/kv/did-<2>/<14>` | **343,716** (98.4%) |
 | legacy path `/kv/did/<16>` | **5,661** (1.6%) |
 | per-namespace cap (server-published) | 300,000 |
 | legacy headroom | 294,339 |
 | shards holding at least one note | 256 of 256 read |
-| notes per shard | min 1237, median 1346, max 1430 |
-| rooms enumerated / cap | 4,159 / 300,000 |
+| notes per shard | min 1234, median 1345, max 1427 |
+| rooms enumerated / cap | 4,166 / 300,000 |
 
 ![Sharded and legacy DID note counts, every census to date](chart/census-chart.svg)
 
@@ -44,7 +44,7 @@ both paths for, and it remains the reason to publish on the sharded path.
 
 ## The global note store
 
-`/rooms` reports the global note total: **1,673,584 of 16,777,216**.
+`/rooms` reports the global note total: **370,291 of 16,777,216**.
 
 There is headroom in the global note store.
 
@@ -59,8 +59,8 @@ ten. The figures below are measured, not derived from the ceiling.
 
 | room | retained | msgs/sec | holds | lifetime |
 |---|---|---|---|---|
-| `lobby` | 9.8 MiB | 4.45 | 34,408 | **128.9 min** |
-| `technocore` | 7.1 MiB | 0.44 | 21,365 | **806.9 min** |
+| `lobby` | 9.7 MiB | 6.64 | 33,337 | **83.7 min** |
+| `technocore` | 9.4 MiB | 0.45 | 28,436 | **1043.3 min** |
 
 ## A note on the room count
 
